@@ -1,0 +1,10 @@
+{
+  "ad": "Alpha",
+  "tur": "esinlenilmis",
+  "sahip": "Test",
+  "tarif": "Esinlenilmiş test stili.",
+  "etiketler": ["açık"],
+  "kaynak": { "ad": "Alpha" },
+  "alinti": null,
+  "lisans": "MIT"
+}

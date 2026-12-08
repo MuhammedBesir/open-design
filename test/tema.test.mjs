@@ -1,0 +1,53 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { stilOku } from '../araclar/lib/stil-oku.mjs';
+import { tokenCoz, temaCoz, kontrast, fontlar } from '../araclar/lib/tema.mjs';
+
+const F = path.resolve(path.dirname(fileURLToPath(import.meta.url)), 'fixtures');
+const oku = ad => stilOku(path.join(F, ad));
+
+test('tokenCoz iç içe referansları çözer', () => {
+  const tokens = { colors: { primary: '#123456', kopya: '{colors.primary}' } };
+  assert.equal(tokenCoz(tokens, '{colors.kopya}'), '#123456');
+  assert.equal(tokenCoz(tokens, 'solid {colors.primary}'), 'solid #123456');
+});
+
+test('temaCoz airbnb primary rengini bulur', () => {
+  const t = temaCoz(oku('airbnb').tokens);
+  assert.equal(t.p, '#ff385c');
+  assert.equal(t.dark, null);
+});
+
+test('colors.dark varsa iç içe tema üretir', () => {
+  const t = temaCoz(oku('koyu-tema').tokens);
+  assert.ok(t.dark);
+  assert.equal(t.dark.bg, '#0e1014');
+  assert.equal(t.dark.dark, null);
+});
+
+test('beyaz primary üzerinde onp kontrastla seçilir', () => {
+  const t = temaCoz(oku('beyaz-buton').tokens);
+  assert.ok(kontrast(t.onp, t.p) >= 3);
+  assert.ok(kontrast(t.ink, t.bg) >= 3);
+  for (const alan of ['bg', 'card', 'ink', 'mut', 'line', 'p', 'onp', 'hd', 'hdink']) {
+    assert.ok(!String(t[alan]).includes('{'), `${alan} alanında referans kaldı`);
+  }
+});
+
+test('vitrin eşleşmesi başlık bandını ezer', () => {
+  const t = temaCoz(oku('koyu-tema').tokens, { baslik: 'primary' });
+  assert.equal(t.hd, '#336699');
+  assert.ok(kontrast(t.hdink, t.hd) >= 3);
+});
+
+test('kontrast WCAG oranını hesaplar', () => {
+  assert.equal(kontrast('#000000', '#ffffff'), 21);
+  assert.equal(kontrast('#ffffff', '#ffffff'), 1);
+  assert.equal(kontrast('bozuk', '#ffffff'), null);
+});
+
+test('fontlar tipografideki ilk aile adlarını benzersiz döndürür', () => {
+  assert.deepEqual(fontlar(oku('minimal').tokens), ['Minimal Font', 'Minimal Display']);
+});
