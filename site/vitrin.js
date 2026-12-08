@@ -3,9 +3,7 @@
 // Tema değerleri yalnızca CSS değişkenleriyle beslenir.
 
 const TEL_W = 280;
-const TEL_H = 400;
-const MASA_W = 620;
-const MASA_H = 430;
+const TEL_H = 448;
 
 const KACAK = /[;{}<>"`]|url\s*\(|expression\s*\(|javascript\s*:/i;
 
@@ -59,15 +57,15 @@ const MASAUSTU = `<div class="v-nav"><b class="v-logo">◆ Marka</b><span class=
 
 export function vitrinHtml(tema, secenek = {}) {
   const masaustu = secenek.cihaz === 'masaustu';
-  const tabanH = masaustu ? MASA_H : TEL_H;
-  const tabanW = masaustu ? MASA_W : TEL_W;
-  const oran = Number.isFinite(secenek.boyut) && secenek.boyut > 0 ? secenek.boyut / tabanH : 1;
-  const s = Math.min(1.5, Math.max(0.15, oran));
-  const genislik = Math.round(tabanW * s);
-  const yukseklik = Math.round(tabanH * s);
-  const sinif = masaustu ? 'v-desk' : 'v-ph';
-  const icerik = masaustu ? MASAUSTU : TELEFON;
   const acik = tema && tema.dark && typeof tema.dark === 'object' ? tema.dark : null;
-  const stil = `width:${genislik}px;height:${yukseklik}px;--v-s:${s.toFixed(4)};` + degiskenler(tema, 'v') + (acik ? degiskenler(acik, 'vd') : degiskenler(tema, 'vd'));
-  return `<div class="v-kutu" style="${stil}"><div class="${sinif}">${icerik}</div></div>`;
+  const temaStil = degiskenler(tema, 'v') + (acik ? degiskenler(acik, 'vd') : degiskenler(tema, 'vd'));
+  if (masaustu) {
+    return `<div class="v-kutu v-kutu-masa" style="${temaStil}"><div class="v-desk">${MASAUSTU}</div></div>`;
+  }
+  const oran = Number.isFinite(secenek.boyut) && secenek.boyut > 0 ? secenek.boyut / TEL_H : 1;
+  const s = Math.min(1.5, Math.max(0.15, oran));
+  const genislik = Math.round(TEL_W * s);
+  const yukseklik = Math.round(TEL_H * s);
+  const stil = `width:${genislik}px;height:${yukseklik}px;--v-s:${s.toFixed(4)};${temaStil}`;
+  return `<div class="v-kutu" style="${stil}"><div class="v-ph">${TELEFON}</div></div>`;
 }

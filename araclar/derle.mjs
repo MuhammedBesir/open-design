@@ -62,6 +62,12 @@ export async function derle(kok = 'stiller', cikti = 'dist') {
   const stiller = stilleriOku(kokMutlak);
   const bilgiler = stiller.map(stil => stilBilgisi(stil));
   const gecerliFontlar = await fontlariDogrula(bilgiler);
+  const ozgunSayisi = stiller.filter(s => s.json?.tur !== 'esinlenilmis').length;
+  const sayilar = {
+    toplam: stiller.length,
+    ozgun: ozgunSayisi,
+    esinlenilmis: stiller.length - ozgunSayisi,
+  };
 
   fs.rmSync(ciktiMutlak, { recursive: true, force: true });
   fs.mkdirSync(ciktiMutlak, { recursive: true });
@@ -87,7 +93,7 @@ export async function derle(kok = 'stiller', cikti = 'dist') {
     });
 
     const fontlar = bilgi.fontlar.filter(a => gecerliFontlar.has(a));
-    const sayfa = stilSayfasi(stil, { bilgi, fontlar });
+    const sayfa = stilSayfasi(stil, { bilgi, fontlar, sayilar });
     fs.mkdirSync(path.join(ciktiMutlak, 'stil', stil.kimlik), { recursive: true });
     fs.writeFileSync(path.join(ciktiMutlak, 'stil', stil.kimlik, 'index.html'), sayfa);
   });
@@ -99,7 +105,7 @@ export async function derle(kok = 'stiller', cikti = 'dist') {
 
   fs.writeFileSync(path.join(ciktiMutlak, 'index.html'), anaSayfa(stiller));
   fs.mkdirSync(path.join(ciktiMutlak, 'karsilastir'), { recursive: true });
-  fs.writeFileSync(path.join(ciktiMutlak, 'karsilastir', 'index.html'), karsilastirSayfasi());
+  fs.writeFileSync(path.join(ciktiMutlak, 'karsilastir', 'index.html'), karsilastirSayfasi({ sayilar }));
   fs.writeFileSync(path.join(ciktiMutlak, 'veri.json'), JSON.stringify(veriler));
 
   for (const dosya of SITE_DOSYALARI) {

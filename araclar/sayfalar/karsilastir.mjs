@@ -1,16 +1,20 @@
-import { kacir, sayfa } from './ortak.mjs';
+import { sayfa } from './ortak.mjs';
 
-const VARSAYILAN = 'estu-yemekhane,airbnb,notion,linear-app';
-
-export function karsilastirSayfasi() {
-  const govde = `<div class="wrap">
-<div class="stil-bas"><h1>Karşılaştır</h1>
-<p class="tanim">Stilleri yan yana gör. En fazla 6 stil aynı anda seçebilirsin.</p></div>
+export function karsilastirSayfasi(secenek = {}) {
+  const govde = `<section class="sayfa-ust"><div class="wrap">
+<div class="stil-bas">
+<div class="ust-etiketler"><span class="kurulum-etiket">YAN YANA KARŞILAŞTIR</span></div>
+<h1>Stilleri karşılaştır</h1>
+<p class="tanim">En fazla 6 stili aynı telefon çerçevesinde yan yana incele.</p>
+</div></div></section>
+<div class="wrap">
 <div class="karsilastir-izgara">
-<div class="sec-list"><h3>Stiller</h3>
-<input type="search" id="ara" placeholder="Stil ara…" autocomplete="off">
-<div id="liste"></div>
-<div class="adet" id="adet"></div></div>
+<aside class="sec-list" aria-label="Stil seçici">
+<div class="sec-bas"><h3>Stiller</h3><button type="button" class="sec-sifirla" id="sifirla">Varsayılan</button></div>
+<input type="search" id="ara" placeholder="Stil ara…" autocomplete="off" aria-label="Stil ara">
+<div class="sec-liste-ic" id="liste"></div>
+<div class="adet" id="adet" aria-live="polite"></div>
+</aside>
 <div class="telefonlar" id="telefonlar"><div class="bos">Soldan stilleri seç.</div></div>
 </div></div>`;
   return sayfa({
@@ -18,5 +22,7 @@ export function karsilastirSayfasi() {
     govde,
     betikler: [{ src: 'karsilastir.js', tip: 'module' }],
     kok: '../',
+    aktif: 'karsilastir',
+    sayilar: secenek.sayilar || {},
   });
 }

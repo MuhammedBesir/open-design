@@ -13,22 +13,36 @@
     t._zaman = setTimeout(function () { t.classList.remove('gorunur'); }, 1800);
   }
 
+  function metinKopyala(metin, basariMesaji) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(metin).then(function () {
+        bildir(basariMesaji);
+      });
+    }
+    var g = document.createElement('textarea');
+    g.value = metin;
+    g.setAttribute('readonly', '');
+    g.style.position = 'fixed';
+    g.style.opacity = '0';
+    document.body.appendChild(g);
+    g.select();
+    try {
+      document.execCommand('copy');
+      bildir(basariMesaji);
+    } finally {
+      g.remove();
+    }
+    return Promise.resolve();
+  }
+
   // Palet: tıkla → kopyala
   document.addEventListener('click', function (e) {
     var renk = e.target.closest ? e.target.closest('.renk[data-kopya]') : null;
     if (renk) {
       var deger = renk.getAttribute('data-kopya');
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(deger).then(function () { bildir('Kopyalandı: ' + deger); });
-      } else {
-        var g = document.createElement('textarea');
-        g.value = deger;
-        document.body.appendChild(g);
-        g.select();
-        document.execCommand('copy');
-        g.remove();
-        bildir('Kopyalandı: ' + deger);
-      }
+      metinKopyala(deger, 'Kopyalandı: ' + deger).catch(function () {
+        bildir('Kopyalanamadı');
+      });
     }
   });
 
@@ -36,28 +50,29 @@
   var soz = document.getElementById('kopyala-soz');
   if (soz) {
     soz.addEventListener('click', function () {
-      var kod = soz.parentElement.querySelector('code');
+      var bar = soz.closest('.claude');
+      var kod = bar ? bar.querySelector('code') : null;
       var metin = kod ? kod.textContent : '';
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(metin).then(function () { bildir('Kopyalandı'); });
-      } else {
-        bildir('Kopyalanamadı');
-      }
-    });
-  }
-
-  // DESIGN.md'yi kopyala
-  var md = document.getElementById('kopyala-md');
-  if (md) {
-    md.addEventListener('click', function () {
-      var yol = md.getAttribute('data-yol');
-      fetch(yol).then(function (r) { return r.text(); }).then(function (t) {
-        return navigator.clipboard.writeText(t);
-      }).then(function () { bildir('DESIGN.md kopyalandı'); }).catch(function () {
+      metinKopyala(metin, 'İstem kopyalandı').catch(function () {
         bildir('Kopyalanamadı');
       });
     });
   }
+
+  // DESIGN.md'yi kopyala (hem üst yapışkan çubuk hem alt Dosyalar bölümü)
+  document.querySelectorAll('.js-kopyala-md').forEach(function (dugme) {
+    dugme.addEventListener('click', function () {
+      var yol = dugme.getAttribute('data-yol');
+      fetch(yol).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.text();
+      }).then(function (t) {
+        return metinKopyala(t, 'DESIGN.md kopyalandı');
+      }).catch(function () {
+        bildir('Kopyalanamadı');
+      });
+    });
+  });
 
   // Gündüz / Gece
   var gecis = document.getElementById('tema-gecis');
