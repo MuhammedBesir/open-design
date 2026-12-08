@@ -234,6 +234,64 @@ function luminance(hex) {
   return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b);
 }
 
+// Styles without YAML tokens still mention hex colors in prose.
+// Salvage the most characteristic ones into a small token map so
+// resolveTheme/buildPalette treat them like a real color set.
+function salvageColors(body) {
+  const text = String(body || '');
+  if (!text) return null;
+  const counts = new Map();
+  const order = [];
+  for (const m of text.matchAll(/#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b/g)) {
+    const c = parseColor(m[0]);
+    if (!c || c.a === 0) continue;
+    const hex = formatColor(c).toLowerCase();
+    if (!counts.has(hex)) order.push(hex);
+    counts.set(hex, (counts.get(hex) || 0) + 1);
+  }
+  if (order.length < 2) return null;
+  const chroma = hex => {
+    const c = parseColor(hex);
+    if (!c) return 0;
+    return Math.max(c.r, c.g, c.b) - Math.min(c.r, c.g, c.b);
+  };
+  const byFreq = [...order].sort((a, b) => (counts.get(b) - counts.get(a)) || order.indexOf(a) - order.indexOf(b));
+  const colorful = byFreq.filter(h => chroma(h) > 48 && (luminance(h) ?? 1) > 0.08 && (luminance(h) ?? 0) < 0.92);
+  const primary = colorful[0] || byFreq.find(h => chroma(h) > 24);
+  if (!primary) return null;
+  const neutrals = byFreq.filter(h => chroma(h) <= 48).sort((a, b) => (luminance(a) ?? 1) - (luminance(b) ?? 1));
+  const darkest = neutrals[0];
+  const lightest = [...neutrals].reverse()[0];
+  const darkCandidates = neutrals
+    .filter(h => (counts.get(h) || 0) >= 2 && (luminance(h) ?? 1) < 0.25)
+    .sort((a, b) => (counts.get(b) - counts.get(a)) || (luminance(a) ?? 1) - (luminance(b) ?? 1));
+  const darkBg = darkCandidates[0];
+  const bg = darkBg || '#ffffff';
+  const ink = darkBg ? (lightest || '#f5f5f5') : (darkest || '#111111');
+  const surface = darkBg ? lightenHex(bg, 8) : (neutrals.find(h => h !== darkest && (luminance(h) ?? 1) > 0.6) || '#ffffff');
+  const onPrimary = (contrast('#ffffff', primary) ?? 0) >= (contrast('#111111', primary) ?? 0) ? '#ffffff' : '#111111';
+  const extras = colorful.filter(h => h !== primary).slice(0, 4);
+  const accentNames = ['accent', 'secondary', 'tertiary', 'highlight', 'extra'];
+  const colors = {
+    background: bg,
+    'surface-card': surface,
+    'on-background': ink,
+    muted: `color-mix(in srgb, ${ink} 65%, transparent)`,
+    border: `color-mix(in srgb, ${ink} 14%, ${bg})`,
+    primary,
+    'on-primary': onPrimary,
+  };
+  extras.forEach((hex, i) => { colors[accentNames[i]] = hex; });
+  return colors;
+}
+
+function lightenHex(hex, amount) {
+  const c = parseColor(hex);
+  if (!c) return hex;
+  const f = v => Math.min(255, v + amount);
+  return formatColor({ r: f(c.r), g: f(c.g), b: f(c.b), a: 1 });
+}
+
 function paletteRank(name) {
   const n = String(name).toLowerCase();
   if (n.startsWith('on-') || n.includes('on_')) return 9;
@@ -335,8 +393,14 @@ function radiusScale(tokens) {
 }
 
 export function styleProfile(style) {
-  const tokens = isObject(style?.tokens) ? style.tokens : {};
+  let tokens = isObject(style?.tokens) ? style.tokens : {};
   const json = isObject(style?.json) ? style.json : {};
+  const scalarColors = Object.values(isObject(tokens.colors) ? tokens.colors : {})
+    .filter(v => typeof v === 'string' || typeof v === 'number').length;
+  if (scalarColors < 3) {
+    const salvaged = salvageColors(style?.body);
+    if (salvaged) tokens = { ...tokens, colors: { ...(isObject(tokens.colors) ? tokens.colors : {}), ...salvaged } };
+  }
   const theme = resolveTheme(tokens, json.preview);
 
   const colors = isObject(tokens.colors) ? tokens.colors : {};

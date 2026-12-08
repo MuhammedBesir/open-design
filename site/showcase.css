@@ -88,8 +88,8 @@
    ============================================================ */
 
 .odt-host{container-type:inline-size;display:block;height:100%;min-height:0}
-.odt{position:relative;box-sizing:border-box;height:100%;min-height:230px;overflow:hidden;
- display:flex;flex-direction:column;gap:2.4cqw;padding:4.5cqw 5cqw;
+.odt{position:relative;box-sizing:border-box;height:100%;min-height:150px;overflow:hidden;
+ display:flex;flex-direction:column;gap:2cqw;padding:4cqw 4.5cqw;
  background:var(--od-bg,#fff);color:var(--od-ink,#111);
  font-family:var(--od-font,system-ui,sans-serif);font-size:max(9px,1.75cqw);line-height:1.35;
  -webkit-font-smoothing:antialiased}
@@ -115,7 +115,7 @@
  box-shadow:var(--od-b2-shadow,none);text-transform:var(--od-b2-case,none)}
 
 /* Stat tiles — style surface color */
-.odt-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6cqw;margin-top:auto}
+.odt-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4cqw;margin-top:auto}
 .odt-tile{background:var(--od-surface,var(--od-card-bg,#fff));border:1px solid var(--od-line,#ddd);
  border-radius:var(--od-card-radius,var(--od-r-md,8px));padding:1.8cqw 1.6cqw;
  display:flex;flex-direction:column;gap:.9cqw;min-width:0}
@@ -127,7 +127,7 @@
 .odt-tbar i{display:block;height:100%;border-radius:99px;background:var(--od-accent,var(--od-primary,#888))}
 
 /* ---------------- landing ---------------- */
-.odt-landing{gap:2.6cqw}
+.odt-landing{gap:2cqw}
 .odt-nav{display:flex;align-items:center;gap:2cqw;min-width:0}
 .odt-nav .odt-word{flex:none}
 .odt-links{display:flex;gap:1.8cqw;flex:1;min-width:0;overflow:hidden}
@@ -137,7 +137,7 @@
  text-transform:var(--od-b1-case,none);line-height:1}
 .odt-hero{margin-top:.5cqw}
 .odt-h{margin:0;font-family:var(--od-dfont,var(--od-font));font-weight:var(--od-dweight,700);
- font-size:5.4cqw;line-height:1.04;letter-spacing:var(--od-dtrack,0em);
+ font-size:5cqw;line-height:1.04;letter-spacing:var(--od-dtrack,0em);
  text-transform:var(--od-dcase,none);max-width:94%;text-wrap:balance}
 .odt-btns{display:flex;gap:1.4cqw;flex-wrap:wrap}
 .odt-landing .odt-tiles{margin-top:auto}
@@ -223,3 +223,4 @@
 .odt-ebars{display:flex;flex-direction:column;gap:1cqw;margin-top:auto}
 .odt-ebars i{display:block;height:1cqw;border-radius:99px;background:var(--od-line,#eee)}
 .odt-ebars i:nth-child(2n){background:var(--od-surface,var(--od-line,#eee));border:1px solid var(--od-line,#eee)}
+.odt-landing>*,.odt-mobile>*,.odt-edit>*{flex:none}

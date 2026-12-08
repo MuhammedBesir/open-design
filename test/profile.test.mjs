@@ -121,3 +121,20 @@ test('styleProfile works on every real style without throwing', async () => {
     assert.ok(['light', 'dark'].includes(p.mode), `${style.id} bad mode`);
   }
 });
+
+test('styleProfile salvages colors from prose when YAML tokens are missing', () => {
+  const style = {
+    id: 'prose-only',
+    json: {},
+    tokens: {},
+    body: [
+      'The brand uses #1ed760 as its signature green on a #121212 canvas.',
+      'Accents include #f3727f and #ffa42b. Text is #ffffff on #121212.',
+      'Repeat #1ed760 and #121212 throughout the examples.',
+    ].join('\n'),
+  };
+  const p = styleProfile(style);
+  assert.equal(p.mode, 'dark');
+  assert.equal(p.colors.primary, '#1ed760');
+  assert.ok(p.palette.includes('#1ed760'));
+});
