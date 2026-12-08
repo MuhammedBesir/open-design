@@ -200,6 +200,14 @@ function hexYap(c) {
   return `#${[c.r, c.g, c.b].map(v => Math.round(v).toString(16).padStart(2, '0')).join('')}`;
 }
 
+// Güvenlik: ham girdi yerine ayrıştırılmış sayılardan yeniden yazılan, kanonik renk döner.
+function renkYaz(c) {
+  const k = v => Math.min(255, Math.max(0, Math.round(Number(v) || 0)));
+  const a = Math.min(1, Math.max(0, Number.isFinite(Number(c.a)) ? Number(c.a) : 1));
+  if (a >= 1) return hexYap({ r: k(c.r), g: k(c.g), b: k(c.b) });
+  return `rgba(${k(c.r)}, ${k(c.g)}, ${k(c.b)}, ${Math.round(a * 1000) / 1000})`;
+}
+
 function aciklastir(renk, oran = 4) {
   const c = parseColor(renk);
   if (!c) return renk;
@@ -217,7 +225,7 @@ function adayBul(tokens, adlar) {
     // Güvenlik: yalnızca ayrıştırılabilen renkler CSS'e gider (CSS enjeksiyonunu önler).
     const renk = parseColor(cozulen);
     if (!renk || renk.a === 0) continue;
-    return cozulen;
+    return renkYaz(renk);
   }
   return undefined;
 }
@@ -225,13 +233,15 @@ function adayBul(tokens, adlar) {
 function vitrinRenk(tokens, ad) {
   if (typeof ad !== 'string' || !ad.trim()) return undefined;
   const temiz = ad.trim();
-  if (parseColor(temiz)) return temiz;
+  const dogrudan = parseColor(temiz);
+  if (dogrudan) return renkYaz(dogrudan);
   const adaylar = temiz.includes('.') ? [temiz] : [`colors.${temiz}`, temiz];
   for (const yol of adaylar) {
     const ham = yolGetir(tokens, yol);
     if (ham === undefined || ham === null) continue;
     const cozulen = tokenCoz(tokens, ham).trim();
-    if (cozulen && parseColor(cozulen)) return cozulen;
+    const renk = cozulen ? parseColor(cozulen) : null;
+    if (renk) return renkYaz(renk);
   }
   return undefined;
 }

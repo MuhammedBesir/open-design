@@ -63,3 +63,9 @@ test('zararlı token değerleri CSS çıktısına sızmaz', async () => {
     assert.ok(!/[;<>{}\\]|url\(/i.test(v), `sızdı: ${v}`);
   }
 });
+
+test('renkler kanonik biçimde döner, ayrıştırıcıyı kandıran fazlalıklar düşer', async () => {
+  const { temaCoz: tc } = await import('../araclar/lib/tema.mjs');
+  const t = tc({ colors: { background: '#ffffff', primary: 'rgb(255 0 0 / 1) ;x:url(a)', ink: 'rgb(10, 10, 10)' } }, { baslik: 'primary' });
+  for (const v of [t.bg, t.ink, t.p, t.hd]) assert.match(v, /^(#[0-9a-f]{6}|rgba\(\d+, \d+, \d+, [\d.]+\))$/);
+});
