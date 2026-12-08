@@ -1,0 +1,18 @@
+{
+  "ad": "Notion",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "Notion presents itself as the all-in-one workspace through a confident, illustration-rich brand voice — anchored by a deep navy hero band…",
+  "etiketler": [
+    "açık"
+  ],
+  "kaynak": {
+    "ad": "Notion"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/notion",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}

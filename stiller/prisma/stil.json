@@ -1,0 +1,18 @@
+{
+  "ad": "Prisma",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "An analysis of Prisma's design language — a bright white developer-platform site built from soft-cornered white cards on a paper-grain canvas, near-black…",
+  "etiketler": [
+    "açık"
+  ],
+  "kaynak": {
+    "ad": "Prisma"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/prisma",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}

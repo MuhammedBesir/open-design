@@ -1,0 +1,18 @@
+{
+  "ad": "Ghost",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "An analysis of Ghost's design language — a confident open-source publishing brand set in bold Inter, moving through white, slate, navy and near-black bands,…",
+  "etiketler": [
+    "açık"
+  ],
+  "kaynak": {
+    "ad": "Ghost"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/ghost",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}

@@ -1,0 +1,18 @@
+{
+  "ad": "Mercury",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "An analysis of Mercury's design language — a fintech system that moves between a deep ink-violet night world on the homepage and a pale, near-white light…",
+  "etiketler": [
+    "açık"
+  ],
+  "kaynak": {
+    "ad": "Mercury"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/mercury",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}

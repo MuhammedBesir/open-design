@@ -1,0 +1,18 @@
+{
+  "ad": "Basecamp",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "An analysis of Basecamp's design language — a plain-spoken, document-like marketing system built on a rotating pastel canvas, a single blue action colour,…",
+  "etiketler": [
+    "açık"
+  ],
+  "kaynak": {
+    "ad": "Basecamp"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/basecamp",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}

@@ -1,0 +1,16 @@
+{
+  "ad": "ElevenLabs",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "ElevenLabs sitesinden esinlenilmiş stil.",
+  "etiketler": [],
+  "kaynak": {
+    "ad": "ElevenLabs"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/elevenlabs",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}

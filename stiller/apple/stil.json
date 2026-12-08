@@ -1,0 +1,18 @@
+{
+  "ad": "Apple",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "A photography-first interface that turns marketing into a museum gallery.",
+  "etiketler": [
+    "açık"
+  ],
+  "kaynak": {
+    "ad": "Apple"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/apple",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}

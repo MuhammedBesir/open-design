@@ -1,0 +1,18 @@
+{
+  "ad": "Svelte",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "An analysis of Svelte's design language — a quiet, editorial framework site on near-white paper, where DM Serif Display headlines and Georgia prose read…",
+  "etiketler": [
+    "açık"
+  ],
+  "kaynak": {
+    "ad": "Svelte"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/svelte",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}

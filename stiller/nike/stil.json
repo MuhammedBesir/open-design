@@ -1,0 +1,18 @@
+{
+  "ad": "Nike",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "A photography-first commerce system built on extreme typographic contrast — towering uppercase Futura display lockups burned into editorial campaign…",
+  "etiketler": [
+    "açık"
+  ],
+  "kaynak": {
+    "ad": "Nike"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/nike",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}

@@ -1,0 +1,18 @@
+{
+  "ad": "Wired",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "An inspired interpretation of Wired's design language — a flagship technology-magazine brand whose surface is a strict editorial duet of stark black…",
+  "etiketler": [
+    "açık"
+  ],
+  "kaynak": {
+    "ad": "Wired"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/wired",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}

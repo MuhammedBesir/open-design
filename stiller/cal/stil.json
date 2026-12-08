@@ -1,0 +1,18 @@
+{
+  "ad": "Cal",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "A clean, calendar-software-first interface anchored on white canvas with black primary CTAs and custom Cal Sans display typography.",
+  "etiketler": [
+    "açık"
+  ],
+  "kaynak": {
+    "ad": "Cal"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/cal",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}

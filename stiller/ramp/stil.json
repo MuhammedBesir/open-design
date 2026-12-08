@@ -1,0 +1,18 @@
+{
+  "ad": "Ramp",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "An analysis of Ramp's design language — a quiet, near-monochrome finance system on white and warm stone surfaces, set entirely in one regular-weight…",
+  "etiketler": [
+    "açık"
+  ],
+  "kaynak": {
+    "ad": "Ramp"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/ramp",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}

@@ -1,0 +1,18 @@
+{
+  "ad": "Arc",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "An analysis of Arc's design language — a single-page farewell letter that opens on a near-black band of handwritten signatures, tears along a scalloped edge…",
+  "etiketler": [
+    "açık"
+  ],
+  "kaynak": {
+    "ad": "Arc"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/arc",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}

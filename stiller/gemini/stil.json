@@ -1,0 +1,18 @@
+{
+  "ad": "Gemini",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "An analysis of Gemini's design language — a signed-out AI chat shell on warm off-white, where a white left rail, one floating white prompt pill and a soft…",
+  "etiketler": [
+    "açık"
+  ],
+  "kaynak": {
+    "ad": "Gemini"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/gemini",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}

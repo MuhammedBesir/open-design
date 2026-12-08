@@ -1,0 +1,18 @@
+{
+  "ad": "PlanetScale",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "An analysis of PlanetScale's design language — a database site typeset like a plain-text manual, with one 16px monospace size on off-white, one-pixel boxes,…",
+  "etiketler": [
+    "açık"
+  ],
+  "kaynak": {
+    "ad": "PlanetScale"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/planetscale",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}

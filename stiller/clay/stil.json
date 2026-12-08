@@ -1,0 +1,18 @@
+{
+  "ad": "Clay",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "A vibrant claymation-meets-data interface for Clay.com (GTM data-orchestration platform).",
+  "etiketler": [
+    "açık"
+  ],
+  "kaynak": {
+    "ad": "Clay"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/clay",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}

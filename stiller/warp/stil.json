@@ -1,0 +1,18 @@
+{
+  "ad": "Warp",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "An inspired interpretation of Warp's design language — an agentic terminal-and-development-environment brand whose surface is a warm near-charcoal canvas (a…",
+  "etiketler": [
+    "koyu"
+  ],
+  "kaynak": {
+    "ad": "Warp"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/warp",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}

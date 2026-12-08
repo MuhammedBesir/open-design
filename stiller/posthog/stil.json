@@ -1,0 +1,18 @@
+{
+  "ad": "PostHog",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "A playful developer-tools system rendered on a warm cream canvas with hand-drawn hedgehog mascots dotted across every page like marginalia in a sketchbook.",
+  "etiketler": [
+    "açık"
+  ],
+  "kaynak": {
+    "ad": "PostHog"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/posthog",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}

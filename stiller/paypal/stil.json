@@ -1,0 +1,18 @@
+{
+  "ad": "PayPal",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "An analysis of PayPal's design language — a monochrome-first marketing system where black ink and white canvas carry colossal PayPal Pro headlines at weight…",
+  "etiketler": [
+    "açık"
+  ],
+  "kaynak": {
+    "ad": "PayPal"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/paypal",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}

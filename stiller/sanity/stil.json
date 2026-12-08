@@ -1,0 +1,16 @@
+{
+  "ad": "Sanity",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "Sanity sitesinden esinlenilmiş stil.",
+  "etiketler": [],
+  "kaynak": {
+    "ad": "Sanity"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/sanity",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}

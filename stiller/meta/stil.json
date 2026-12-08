@@ -1,0 +1,18 @@
+{
+  "ad": "Meta",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "Meta's design system spans hardware commerce (Quest VR, Ray-Ban Meta AI glasses) and brand surfaces with a confident product-merchandising voice.",
+  "etiketler": [
+    "açık"
+  ],
+  "kaynak": {
+    "ad": "Meta"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/meta",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}

@@ -1,0 +1,18 @@
+{
+  "ad": "OpenAI",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "An editorial, library-like marketing system anchored on a near-monochrome stage — black ink, paper white, and a single soft-gray utility surface — that lets…",
+  "etiketler": [
+    "açık"
+  ],
+  "kaynak": {
+    "ad": "OpenAI"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/openai",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}

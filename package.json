@@ -1,0 +1,24 @@
+{
+  "name": "tasarim-stilleri",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "getdesign.md'nin ücretsiz ve açık kaynak benzeri: DESIGN.md stilleri, önizlemeler ve Claude Code skill'i.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node araclar/derle.mjs",
+    "test": "node --test",
+    "kontrol": "node araclar/kontrol.mjs",
+    "ice-aktar": "node araclar/ice-aktar.mjs"
+  },
+  "dependencies": {
+    "fflate": "^0.8.4",
+    "js-yaml": "^5.5.1"
+  },
+  "devDependencies": {
+    "@google/design.md": "^0.4.0"
+  }
+}

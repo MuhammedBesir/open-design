@@ -1,0 +1,18 @@
+{
+  "ad": "Pinterest",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "A photography-first discovery system organized around the Pinterest Red CTA, the masonry pin grid, and a soft warm-cream chrome that gets out of the…",
+  "etiketler": [
+    "açık"
+  ],
+  "kaynak": {
+    "ad": "Pinterest"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/pinterest",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}

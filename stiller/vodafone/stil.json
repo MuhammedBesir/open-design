@@ -1,0 +1,18 @@
+{
+  "ad": "Vodafone",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "An inspired interpretation of Vodafone's design language — a telecom super-brand whose web surface alternates between editorial photography hero bands with…",
+  "etiketler": [
+    "açık"
+  ],
+  "kaynak": {
+    "ad": "Vodafone"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/vodafone",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}

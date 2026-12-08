@@ -1,0 +1,18 @@
+{
+  "ad": "YSL",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "An analysis of Saint Laurent's design language — a severe black-on-white luxury storefront where the interface all but disappears behind photography, set…",
+  "etiketler": [
+    "açık"
+  ],
+  "kaynak": {
+    "ad": "YSL"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/ysl",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}

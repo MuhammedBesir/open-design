@@ -1,0 +1,18 @@
+{
+  "ad": "Slack",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "An inspired interpretation of Slacc's design language — a workplace messaging brand built on a deep aubergine primary, with cream-lavender hero gradients,…",
+  "etiketler": [
+    "açık"
+  ],
+  "kaynak": {
+    "ad": "Slack"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/slack",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}

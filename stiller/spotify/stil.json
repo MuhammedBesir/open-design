@@ -1,0 +1,16 @@
+{
+  "ad": "Spotify",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "Spotify sitesinden esinlenilmiş stil.",
+  "etiketler": [],
+  "kaynak": {
+    "ad": "Spotify"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/spotify",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}

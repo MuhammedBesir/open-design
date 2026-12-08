@@ -1,0 +1,18 @@
+{
+  "ad": "Cohere",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "Cohere's 2026 web system is a controlled enterprise AI interface built from stark white editorial space, deep green-black product bands, soft mineral…",
+  "etiketler": [
+    "açık"
+  ],
+  "kaynak": {
+    "ad": "Cohere"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/cohere",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}

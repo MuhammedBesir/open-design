@@ -1,0 +1,18 @@
+{
+  "ad": "Hugging Face",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "An analysis of Hugging Face's design language — a white, developer-dense hub built from Tailwind grays, where black pill and rounded-rectangle buttons carry…",
+  "etiketler": [
+    "açık"
+  ],
+  "kaynak": {
+    "ad": "Hugging Face"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/huggingface",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}

@@ -1,0 +1,18 @@
+{
+  "ad": "Algolia",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "An analysis of Algolia's design language — a midnight-navy enterprise SaaS system that alternates deep #000033 bands with pale grey content sections, sets…",
+  "etiketler": [
+    "açık"
+  ],
+  "kaynak": {
+    "ad": "Algolia"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/algolia",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}

@@ -1,0 +1,18 @@
+{
+  "ad": "Coinbase",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "An institutional-grade crypto exchange whose marketing surfaces read like a quietly-confident financial-services brand.",
+  "etiketler": [
+    "açık"
+  ],
+  "kaynak": {
+    "ad": "Coinbase"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/coinbase",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}

@@ -1,0 +1,16 @@
+{
+  "ad": "The Verge",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "The Verge sitesinden esinlenilmiş stil.",
+  "etiketler": [],
+  "kaynak": {
+    "ad": "The Verge"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/theverge",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}

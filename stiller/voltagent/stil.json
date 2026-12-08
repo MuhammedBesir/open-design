@@ -1,0 +1,18 @@
+{
+  "ad": "VoltAgent",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "An inspired interpretation of Voltagent's design language — a developer-focused AI agent engineering platform whose surface is an unrelenting near-black…",
+  "etiketler": [
+    "koyu"
+  ],
+  "kaynak": {
+    "ad": "VoltAgent"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/voltagent",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}

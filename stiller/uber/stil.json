@@ -1,0 +1,18 @@
+{
+  "ad": "Uber",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "An inspired interpretation of Uber's design language — a transportation-and-delivery super-app brand whose web surface is a black-and-white duet, framed by…",
+  "etiketler": [
+    "açık"
+  ],
+  "kaynak": {
+    "ad": "Uber"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/uber",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}

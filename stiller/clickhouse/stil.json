@@ -1,0 +1,18 @@
+{
+  "ad": "ClickHouse",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "A high-performance database interface anchored on near-pure black canvas with electric yellow as the brand voltage.",
+  "etiketler": [
+    "koyu"
+  ],
+  "kaynak": {
+    "ad": "ClickHouse"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/clickhouse",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}

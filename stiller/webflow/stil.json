@@ -1,0 +1,18 @@
+{
+  "ad": "Webflow",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "An inspired interpretation of Webflow's design language — a visual web development platform whose surface contrasts a deep near-black `#080808` primary…",
+  "etiketler": [
+    "açık"
+  ],
+  "kaynak": {
+    "ad": "Webflow"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/webflow",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}

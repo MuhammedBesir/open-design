@@ -1,0 +1,18 @@
+{
+  "ad": "Threads",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "An analysis of Threads's design language — a monochrome, content-first social shell set in the platform system face on white, where a black pill-cornered…",
+  "etiketler": [
+    "açık"
+  ],
+  "kaynak": {
+    "ad": "Threads"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/threads",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}

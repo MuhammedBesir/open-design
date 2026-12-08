@@ -1,0 +1,18 @@
+{
+  "ad": "Ollama",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "An almost defiantly minimal documentation-first system that treats the home page like a Markdown README — paper-white canvas, 36px center-aligned heading, a…",
+  "etiketler": [
+    "açık"
+  ],
+  "kaynak": {
+    "ad": "Ollama"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/ollama",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}

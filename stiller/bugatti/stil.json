@@ -1,0 +1,18 @@
+{
+  "ad": "Bugatti",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "An austere luxury-automotive interface that uses near-pure black canvas, white uppercase letterspaced display, and full-bleed automotive photography as the…",
+  "etiketler": [
+    "koyu"
+  ],
+  "kaynak": {
+    "ad": "Bugatti"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/bugatti",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}

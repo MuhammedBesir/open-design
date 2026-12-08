@@ -1,0 +1,18 @@
+{
+  "ad": "Tailwind CSS",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "An analysis of Tailwind CSS's design language — a white drafting sheet ruled with almost invisible lines, huge tightly tracked Inter headlines, ghosted…",
+  "etiketler": [
+    "açık"
+  ],
+  "kaynak": {
+    "ad": "Tailwind CSS"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/tailwindcss",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}

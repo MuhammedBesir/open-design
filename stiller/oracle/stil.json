@@ -1,0 +1,18 @@
+{
+  "ad": "Oracle",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "An analysis of Oracle's design language — an enterprise system built on a warm neutral ladder rather than a colour palette.",
+  "etiketler": [
+    "açık"
+  ],
+  "kaynak": {
+    "ad": "Oracle"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/oracle",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}

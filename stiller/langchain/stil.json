@@ -1,0 +1,18 @@
+{
+  "ad": "Langchain",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "An analysis of LangChain's design language — a near-black engineering site lit in pale ice blue, where ultra-light TWK Lausanne headlines meet a monospaced…",
+  "etiketler": [
+    "koyu"
+  ],
+  "kaynak": {
+    "ad": "Langchain"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/langchain",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}

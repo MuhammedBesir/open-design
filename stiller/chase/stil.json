@@ -1,0 +1,18 @@
+{
+  "ad": "Chase",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "An inspired interpretation of Chase's design language — a high-trust consumer-banking system built on a single saturated Chase Blue, a deliberately separate…",
+  "etiketler": [
+    "açık"
+  ],
+  "kaynak": {
+    "ad": "Chase"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/chase",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}

@@ -1,0 +1,18 @@
+{
+  "ad": "DeepSeek",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "An analysis of DeepSeek's design language — a quiet research-lab front door built around one glass prompt box floating in a pale blue sky, thin geometric…",
+  "etiketler": [
+    "açık"
+  ],
+  "kaynak": {
+    "ad": "DeepSeek"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/deepseek",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}

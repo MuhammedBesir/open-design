@@ -1,0 +1,67 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+.wrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px 16px}
+.lab{margin-top:8px;font-size:13px;line-height:1.35}
+.lab b{display:block;font-size:14px}
+.lab .src{font-size:11.5px;color:var(--muted-foreground)}
+.lab p{color:var(--muted-foreground);margin:3px 0 0}
+.ph{border-radius:26px;overflow:hidden;border:6px solid #1b1d22;background:var(--bg);color:var(--ink);font-family:var(--f);height:400px;position:relative;font-size:12px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.hd{background:var(--hd);color:var(--hdink);padding:16px 14px 46px}
+.hd small{opacity:.8;font-size:10.5px}.hd h4{font-family:var(--hf);font-weight:var(--hw);font-size:17px;margin:1px 0 0;letter-spacing:-.02em}
+.wal{margin:-34px 12px 0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:11px 12px;box-shadow:var(--sh);position:relative}
+.wal .l{font-size:10px;color:var(--mut);font-weight:600}.wal .v{font-family:var(--hf);font-size:22px;font-weight:var(--hw);letter-spacing:-.03em}
+.st{font-family:var(--hf);font-weight:var(--hw);font-size:13px;margin:12px 12px 7px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:0 12px}
+.d{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:9px}
+.ic{width:28px;height:28px;border-radius:calc(var(--r)*.7);display:grid;place-items:center;margin-bottom:7px;font-size:14px}
+.d .k{font-size:8.5px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.05em}.d .n{font-weight:700;font-size:11.5px;margin-top:1px}
+.btn{margin:10px 12px 0;background:var(--p);color:var(--onp);border-radius:var(--br);text-align:center;font-weight:700;padding:9px;font-size:12px}
+.tab{position:absolute;left:0;right:0;bottom:0;background:var(--tab);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 0 10px;font-size:9px;color:var(--mut);font-weight:600}
+.tab span{display:flex;flex-direction:column;align-items:center;gap:2px}.tab i{width:14px;height:14px;border-radius:4px;border:2px solid currentColor;display:block}
+.tab .on{color:var(--tabon)}
+</style></head><body>
+<div class="wrap" id="w"></div>
+<script>
+const S=[
+ {ad:"ESTÜ Yemekhane",kay:"Senin stilin",t:"Turuncu bant, beyaz kartlar, pastel ikonlar.",
+  v:{bg:"#f5f6f8",card:"#fff",ink:"#14213d",mut:"#6b7385",line:"#edf0f4",p:"#f2542d",onp:"#fff",hd:"#f2542d",hdink:"#fff",r:"14px",br:"11px",f:"'Plus Jakarta Sans'",hf:"'Plus Jakarta Sans'",hw:800,sh:"0 6px 18px rgba(20,33,61,.12)",tab:"#fff",tabon:"#f2542d"},
+  ic:[["#fff0eb","#f2542d"],["#e5f7ee","#14a05a"]]},
+ {ad:"Paws & Paths",kay:"Google örneği",t:"Sıcak kahve-turuncu, yumuşak mavi zemin.",
+  v:{bg:"#f9f9ff",card:"#fff",ink:"#151c27",mut:"#534434",line:"#e2e8f8",p:"#855300",onp:"#fff",hd:"#e7eefe",hdink:"#151c27",r:"16px",br:"999px",f:"'Plus Jakarta Sans'",hf:"'Plus Jakarta Sans'",hw:800,sh:"0 4px 14px rgba(21,28,39,.08)",tab:"#fff",tabon:"#855300"},
+  ic:[["#ffddb8","#855300"],["#dae2ff","#0058bc"]]},
+ {ad:"Atmospheric Glass",kay:"Google örneği",t:"Gece mavisi, buzlu cam kartlar.",
+  v:{bg:"#0b1326",card:"rgba(255,255,255,.06)",ink:"#dae2fd",mut:"#c4c7c8",line:"rgba(255,255,255,.12)",p:"#ffffff",onp:"#2f3131",hd:"linear-gradient(135deg,#1d2a4d,#3b2a5a)",hdink:"#dae2fd",r:"16px",br:"999px",f:"Inter",hf:"Inter",hw:600,sh:"0 8px 24px rgba(0,0,0,.4)",tab:"#131b2e",tabon:"#fff"},
+  ic:[["rgba(159,187,221,.18)","#9fbbdd"],["rgba(255,175,215,.16)","#ffafd7"]]},
+ {ad:"Totality Festival",kay:"Google örneği",t:"Siyah zemin, altın sarısı vurgu.",
+  v:{bg:"#121318",card:"#1e1f25",ink:"#e3e1e9",mut:"#d0c6ab",line:"#34343a",p:"#e9c400",onp:"#3a3000",hd:"#121318",hdink:"#fff6df",r:"8px",br:"6px",f:"Inter",hf:"'Space Grotesk'",hw:700,sh:"none",tab:"#1a1b21",tabon:"#e9c400"},
+  ic:[["#292a2f","#e9c400"],["#292a2f","#4fd8eb"]]},
+ {ad:"Airbnb",kay:"awesome-design-md",t:"Bembeyaz, tek pembe-kırmızı vurgu.",
+  v:{bg:"#fff",card:"#fff",ink:"#222",mut:"#6a6a6a",line:"#ddd",p:"#ff385c",onp:"#fff",hd:"#fff",hdink:"#222",r:"14px",br:"8px",f:"system-ui",hf:"system-ui",hw:700,sh:"0 6px 16px rgba(0,0,0,.12)",tab:"#fff",tabon:"#ff385c"},
+  ic:[["#f7f7f7","#222"],["#f7f7f7","#ff385c"]]},
+ {ad:"Notion",kay:"awesome-design-md",t:"Sade beyaz, pastel renkli kartlar.",
+  v:{bg:"#fff",card:"#fff",ink:"#191918",mut:"#787774",line:"#ebeae7",p:"#5645d4",onp:"#fff",hd:"#f8f5e8",hdink:"#191918",r:"12px",br:"8px",f:"Inter",hf:"Inter",hw:700,sh:"none",tab:"#fff",tabon:"#191918"},
+  ic:[["#ffe8d4","#dd5b00"],["#d9f3e1","#1aae39"]]},
+ {ad:"Linear",kay:"awesome-design-md",t:"Simsiyah, mor vurgu, ince çizgiler.",
+  v:{bg:"#010102",card:"#0f1011",ink:"#f7f8f8",mut:"#8a8f98",line:"#23252a",p:"#5e6ad2",onp:"#fff",hd:"#010102",hdink:"#f7f8f8",r:"8px",br:"6px",f:"Inter",hf:"Inter",hw:600,sh:"none",tab:"#0f1011",tabon:"#f7f8f8"},
+  ic:[["#191a1d","#828fff"],["#191a1d","#d0d6e0"]]},
+ {ad:"Stripe",kay:"awesome-design-md",t:"Lacivert yazı, elektrik moru.",
+  v:{bg:"#f6f9fc",card:"#fff",ink:"#0d253d",mut:"#64748d",line:"#e3e8ee",p:"#533afd",onp:"#fff",hd:"linear-gradient(120deg,#533afd,#f96bee)",hdink:"#fff",r:"10px",br:"999px",f:"system-ui",hf:"system-ui",hw:700,sh:"0 8px 20px rgba(13,37,61,.12)",tab:"#fff",tabon:"#533afd"},
+  ic:[["#ece9ff","#533afd"],["#fde6fb","#c13bb4"]]},
+ {ad:"Nintendo 2001",kay:"awesome-design-md",t:"Metalik mavi, eğimli 2000'ler havası.",
+  v:{bg:"#7a8aba",card:"#fff",ink:"#21242e",mut:"#3d4f97",line:"#5a5f8c",p:"#ecab37",onp:"#21242e",hd:"#21242e",hdink:"#fff",r:"6px",br:"10px",f:"Arial",hf:"'Arial Black',Arial",hw:900,sh:"inset 0 -2px 0 rgba(0,0,0,.15)",tab:"#21242e",tabon:"#ecab37"},
+  ic:[["#c0d5e6","#3d4f97"],["#fde3c0","#e48600"]]},
+];
+const w=document.getElementById('w');
+for(const s of S){
+ const st=Object.entries(s.v).map(([k,v])=>`--${k}:${v}`).join(';');
+ w.insertAdjacentHTML('beforeend',`<div><div class="ph" style="${st}">
+ <div class="hd"><small>Merhaba,</small><h4>Ayşe Yılmaz</h4></div>
+ <div class="wal"><div class="l">Bakiye</div><div class="v">₺248,50</div></div>
+ <div class="st">Bugünün menüsü</div>
+ <div class="g">${s.ic.map((c,i)=>`<div class="d"><div class="ic" style="background:${c[0]};color:${c[1]}">${i?'●':'◆'}</div><div class="k">${i?'Ana yemek':'Çorba'}</div><div class="n">${i?'Izgara köfte':'Mercimek'}</div></div>`).join('')}</div>
+ <div class="btn">Rezervasyon yap</div>
+ <div class="tab"><span class="on"><i></i>Ana</span><span><i></i>Menü</span><span><i></i>Rez.</span><span><i></i>Hesap</span></div>
+ </div><div class="lab"><span class="src">${s.kay}</span><b>${s.ad}</b><p>${s.t}</p></div></div>`);
+}
+</script></body></html>

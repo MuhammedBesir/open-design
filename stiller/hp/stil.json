@@ -1,0 +1,18 @@
+{
+  "ad": "HP",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "An inspired interpretation of HP's design language — a white-paper enterprise-consumer system anchored by HP Electric Blue (`#024ad8`) as the lone signal…",
+  "etiketler": [
+    "açık"
+  ],
+  "kaynak": {
+    "ad": "HP"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/hp",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}

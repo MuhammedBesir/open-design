@@ -1,0 +1,18 @@
+{
+  "ad": "BMW M",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "A motorsport-engineering interface anchored on a near-black canvas with white BMW Type Next Latin display headlines in confident UPPERCASE.",
+  "etiketler": [
+    "koyu"
+  ],
+  "kaynak": {
+    "ad": "BMW M"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/bmw-m",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}

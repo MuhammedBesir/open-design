@@ -1,0 +1,18 @@
+{
+  "ad": "SAP",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "An analysis of SAP's design language — an enterprise system that keeps almost everything on white and spends its structure on two greys and one blue.",
+  "etiketler": [
+    "açık"
+  ],
+  "kaynak": {
+    "ad": "SAP"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/sap",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}

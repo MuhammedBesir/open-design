@@ -1,0 +1,18 @@
+{
+  "ad": "McKinsey",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "An analysis of McKinsey & Company's design language — a flagship consulting brand built on a stark editorial foundation of light-weight oversized McKinsey…",
+  "etiketler": [
+    "açık"
+  ],
+  "kaynak": {
+    "ad": "McKinsey"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/mckinsey",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}

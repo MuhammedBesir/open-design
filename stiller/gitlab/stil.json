@@ -1,0 +1,18 @@
+{
+  "ad": "GitLab",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "An analysis of GitLab's design language — a square-cornered, near-black and off-white enterprise system that alternates graphite bands with paper-white…",
+  "etiketler": [
+    "açık"
+  ],
+  "kaynak": {
+    "ad": "GitLab"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/gitlab",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}

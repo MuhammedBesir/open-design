@@ -1,0 +1,16 @@
+{
+  "ad": "Tesla",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "Tesla sitesinden esinlenilmiş stil.",
+  "etiketler": [],
+  "kaynak": {
+    "ad": "Tesla"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/tesla",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}

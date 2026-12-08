@@ -1,0 +1,18 @@
+{
+  "ad": "OpenCode",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "A terminal-native marketing system rendered entirely in Berkeley Mono — every word on the page, from the hero headline down to the footer fine print, is…",
+  "etiketler": [
+    "açık"
+  ],
+  "kaynak": {
+    "ad": "OpenCode"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/opencode.ai",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}

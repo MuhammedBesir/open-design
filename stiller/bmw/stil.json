@@ -1,0 +1,18 @@
+{
+  "ad": "BMW",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "BMW's corporate site — distinct from BMW M's motorsport-bombastic variant, this is a measured and settled corporate-automotive interface.",
+  "etiketler": [
+    "açık"
+  ],
+  "kaynak": {
+    "ad": "BMW"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/bmw",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}

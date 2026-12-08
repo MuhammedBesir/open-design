@@ -1,0 +1,18 @@
+{
+  "ad": "NerdWallet",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "An analysis of NerdWallet's design language — a personal-finance comparison platform built almost entirely from one deep green and a ladder of mints beneath it.",
+  "etiketler": [
+    "açık"
+  ],
+  "kaynak": {
+    "ad": "NerdWallet"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/nerdwallet",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}
