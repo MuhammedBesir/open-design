@@ -1,149 +1,131 @@
-import { escapeHtml, page, styleInfo, showcaseHtml, SITE_NAME } from './common.mjs';
+import { escapeHtml, page, SITE_NAME } from './common.mjs';
+import { styleProfile } from '../lib/profile.mjs';
+import { category, hue } from '../lib/classify.mjs';
+import { showcaseHtml } from '../../site/showcase.js';
 
 const INSTALL_COMMAND = 'git clone https://github.com/MuhammedBesir/open-design ~/.open-design && mkdir -p ~/.claude/skills && ln -s ~/.open-design/skill/open-design ~/.claude/skills/open-design';
 
-function cardHtml(style, info) {
+function cardFonts(profile, validFonts) {
+  const out = [];
+  for (const f of [profile?.type?.displayFamily, profile?.type?.family]) {
+    if (f && validFonts.has(f) && !out.includes(f)) out.push(f);
+  }
+  return out;
+}
+
+const FEATURED = ['estu-yemekhane', 'stripe', 'midnight-mono', 'spotify', 'linear-app', 'tesla'];
+
+function paletteDots(profile) {
+  return (profile.palette || []).slice(0, 5)
+    .map(c => `<i style="background:${escapeHtml(c)}"></i>`).join('');
+}
+
+function cardHtml(style, profile, meta) {
   const j = style.json || {};
   const name = j.name || style.id;
-  const description = j.description || '';
-  const owner = j.owner || '';
   const original = j.type !== 'inspired';
-  const type = original ? 'original' : 'inspired';
+  const description = j.description || '';
   const tags = Array.isArray(j.tags) ? j.tags.filter(t => typeof t === 'string') : [];
-  const paletteText = (info.palette || []).slice(0, 5).map(p => p.value);
-  const search = [name, description, owner, ...tags, ...paletteText].join(' ').toLocaleLowerCase('en');
+  const search = [name, description, ...tags, meta.category].join(' ').toLocaleLowerCase('en');
+  const thumb = showcaseHtml(profile, { template: 'card', name, category: meta.category });
 
-  const desktopShowcase = showcaseHtml(info.theme, { device: 'desktop' });
-  const phoneShowcase = showcaseHtml(info.theme, { device: 'mobile', size: 196 });
-
-  const tagRow = original
-    ? `<span class="card-badge">Original</span><span class="card-name">${escapeHtml(name)}</span><span class="card-arrow" aria-hidden="true">→</span>`
-    : `<span class="card-name">${escapeHtml(name)}</span><span class="card-type">Inspired</span><span class="card-arrow" aria-hidden="true">→</span>`;
-
-  return `<a class="card${original ? ' card-original' : ''}" href="style/${escapeHtml(style.id)}/" data-type="${type}" data-tag="${escapeHtml(tags.join(' '))}" data-search="${escapeHtml(search)}">
-<div class="card-preview">
-<div class="preview-desktop"><div class="desktop-scene">${desktopShowcase}</div></div>
-<div class="preview-phone"><div class="phone-scene">${phoneShowcase}</div></div>
-</div>
-<div class="card-foot">${tagRow}</div>
+  return `<a class="g-card" href="style/${escapeHtml(style.id)}/"
+ data-cat="${escapeHtml(meta.category)}" data-hue="${meta.hue}" data-mode="${meta.mode}"
+ data-type="${original ? 'original' : 'inspired'}" data-name="${escapeHtml(name.toLocaleLowerCase('en'))}"
+ data-search="${escapeHtml(search)}" data-fonts="${escapeHtml(meta.fonts.join('|'))}">
+<div class="g-thumb">${thumb}</div>
+<div class="g-meta"><b class="g-name">${escapeHtml(name)}</b>${original ? '<em class="g-orig">original</em>' : ''}<span class="g-dots" aria-hidden="true">${paletteDots(profile)}</span></div>
+<span class="g-cat">${escapeHtml(meta.category)}</span>
 </a>`;
 }
 
-export function homePage(styles) {
-  const sorted = [...styles].sort((a, b) => {
-    const tA = a.json?.type !== 'inspired' ? 0 : 1;
-    const tB = b.json?.type !== 'inspired' ? 0 : 1;
-    return tA - tB;
+function stageHtml(rows) {
+  const picks = FEATURED.map(id => rows.find(r => r.style.id === id)).filter(Boolean);
+  if (!picks.length) return '';
+  const tabs = picks.map(({ style, profile, meta }, i) => {
+    const name = style.json?.name || style.id;
+    return `<button type="button" role="tab" id="stage-tab-${i}" aria-controls="stage-panel-${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" class="g-stab" data-fonts="${escapeHtml(meta.fonts.join('|'))}">
+<span class="g-sdot" style="background:${escapeHtml(profile.colors?.primary || '#888')}"></span>${escapeHtml(name)}<span class="g-scat">${escapeHtml(meta.category)}</span></button>`;
+  }).join('');
+  const panels = picks.map(({ style, profile, meta }, i) => {
+    const name = style.json?.name || style.id;
+    return `<div class="g-spanel" role="tabpanel" id="stage-panel-${i}" aria-labelledby="stage-tab-${i}"${i === 0 ? '' : ' hidden'}>
+<div class="g-browser-bar"><i></i><i></i><i></i><a href="style/${escapeHtml(style.id)}/">/style/${escapeHtml(style.id)}</a></div>
+<div class="g-sthumb">${showcaseHtml(profile, { template: 'card', name, category: meta.category })}</div>
+</div>`;
+  }).join('');
+  return `<section class="g-stage" aria-label="Live preview">
+<div class="g-stage-copy">
+<p class="g-eyebrow">Live preview</p>
+<h2>One file.<br>Any product.</h2>
+<p class="g-stage-sub">Colors, type, radius and buttons all come from the style's tokens. Switch styles and the page follows.</p>
+<div class="g-stabs" role="tablist" aria-label="Preview a style">${tabs}</div>
+</div>
+<div class="g-browser">${panels}</div>
+</section>`;
+}
+
+const STEPS = [
+  ['01', 'Pick a style', 'Browse, search and compare styles drawn live from their tokens.', 'open-design-md.vercel.app'],
+  ['02', 'Apply it', 'Tell Claude, Cursor or any agent to apply the DESIGN.md to your project.', '"Apply the Stripe style"'],
+  ['03', 'Ship it', 'Export Tailwind, CSS variables, shadcn/ui or design tokens in one click.', 'tailwind.config.js'],
+];
+
+export function homePage(styles, options = {}) {
+  const validFonts = options.validFonts instanceof Set ? options.validFonts : new Set(options.validFonts || []);
+
+  const rows = styles.map(style => {
+    const j = style.json || {};
+    const profile = styleProfile(style);
+    const meta = {
+      category: category(style.id, j),
+      hue: hue(profile.colors?.primary || ''),
+      mode: profile.mode || 'light',
+      fonts: cardFonts(profile, validFonts),
+    };
+    return { style, profile, meta };
   });
 
-  const infos = sorted.map(style => styleInfo(style));
-  const cards = sorted.map((style, i) => cardHtml(style, infos[i])).join('\n');
+  const catCounts = new Map();
+  for (const { meta } of rows) catCounts.set(meta.category, (catCounts.get(meta.category) || 0) + 1);
+  const chips = [...catCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 
-  let originalCount = 0;
-  let inspiredCount = 0;
-  let lightCount = 0;
-  let darkCount = 0;
+  const cards = rows.map(({ style, profile, meta }) => cardHtml(style, profile, meta)).join('\n');
+  const n = rows.length;
 
-  for (const style of sorted) {
-    const j = style.json || {};
-    const tags = Array.isArray(j.tags) ? j.tags : [];
-    if (j.type === 'inspired') inspiredCount += 1;
-    else originalCount += 1;
-    if (tags.includes('light')) lightCount += 1;
-    if (tags.includes('dark')) darkCount += 1;
-  }
+  const body = `<section class="g-hero">
+<p class="g-eyebrow">Open source · ${n} styles · free forever</p>
+<h1>Give your product a style it <span class="g-pillword">deserves</span>, in one sentence.</h1>
+<p class="g-sub">Browse design systems drawn live from their DESIGN.md files. Pick one, and Claude applies it to your project.</p>
+<div class="g-ctas"><a class="g-btn g-btn-light" href="#styles">Browse ${n} styles</a><a class="g-btn" href="#install">Install the skill</a></div>
+</section>
 
-  const counts = {
-    total: sorted.length,
-    original: originalCount,
-    inspired: inspiredCount,
-  };
+${stageHtml(rows)}
 
-  const body = `<section class="hero-section">
-<div class="hero-bg" aria-hidden="true"></div>
-<div class="wrap hero-inner">
-<h1>DESIGN STYLES, <span class="accent">FREE</span> AND OPEN SOURCE.</h1>
-<p class="hero-sub">${sorted.length} design systems and style guides in one collection. Live preview, color palette and DESIGN.md file — free.</p>
-<form class="query-box" id="search-form" role="search">
-<div class="query-top">
-<input type="search" id="search" placeholder="Search styles, colors or tags…" autocomplete="off" aria-label="Search styles">
-</div>
-<div class="query-bottom">
-<div class="query-left">
-<span class="query-badge">DESIGN.md</span>
-<span class="query-meta">${sorted.length} styles · MIT</span>
-<button type="button" class="search-clear" id="search-clear" hidden aria-label="Clear search">Clear ×</button>
-</div>
-<div class="query-right">
-<kbd class="search-kbd" aria-hidden="true">/</kbd>
-<button type="submit" class="btn-search">Search <span aria-hidden="true">→</span></button>
-</div>
-</div>
+<section class="g-all" id="styles" aria-labelledby="all-title">
+<div class="g-all-head">
+<h2 id="all-title">Every style <span class="g-num" id="count">${n}</span></h2>
+<form class="g-search" id="search-form" role="search">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#737373" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<label class="g-sr" for="search">Search styles</label>
+<input type="search" id="search" placeholder="Search styles" autocomplete="off">
+<kbd class="g-kbd" aria-hidden="true">/</kbd>
 </form>
-<div class="ai-row">
-<div class="ai-left">
-<span class="ai-icon" aria-hidden="true">✦</span>
-<span class="ai-label">Use with Claude</span>
-<code class="ai-code">"Apply the Airbnb style to this project"</code>
 </div>
-<a href="#claude-setup" class="ai-link">Install the skill →</a>
+<div class="g-chips" id="chips" role="group" aria-label="Categories">
+<button type="button" class="g-chip on" data-cat="" aria-pressed="true">All <sup>${n}</sup></button>
+${chips.map(([name, count]) => `<button type="button" class="g-chip" data-cat="${escapeHtml(name)}" aria-pressed="false">${escapeHtml(name)} <sup>${count}</sup></button>`).join('')}
 </div>
-</div>
-</section>
-
-<section class="showcase-section" id="gallery" aria-labelledby="showcase-title">
-<div class="wrap">
-<div class="showcase-head">
-<h2 id="showcase-title">Pick a style, apply it to your project</h2>
-<ul class="features">
-<li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><span><b>Live</b> preview</span></li>
-<li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="2"/><rect x="13" y="4" width="8" height="16" rx="2"/></svg><span><b>Compare</b> side by side</span></li>
-<li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6M12 19h8"/></svg><span>Apply with <b>Claude</b></span></li>
-</ul>
-</div>
-
-<div class="tab-bar">
-<div class="tabs" id="chips" role="tablist" aria-label="Style categories">
-<button type="button" class="tab on" data-filter="" role="tab" aria-selected="true">All <span class="tab-count">${sorted.length}</span></button>
-<button type="button" class="tab" data-filter="type:original" role="tab" aria-selected="false">Original <span class="tab-count">${originalCount}</span></button>
-<button type="button" class="tab" data-filter="type:inspired" role="tab" aria-selected="false">Inspired <span class="tab-count">${inspiredCount}</span></button>
-<button type="button" class="tab" data-filter="tag:light" role="tab" aria-selected="false">Light <span class="tab-count">${lightCount}</span></button>
-<button type="button" class="tab" data-filter="tag:dark" role="tab" aria-selected="false">Dark <span class="tab-count">${darkCount}</span></button>
-</div>
-<div class="tab-right">
-<span class="total" id="count" aria-live="polite"></span>
-<a class="compare-link" href="compare/">Compare →</a>
-</div>
-</div>
-
-<div class="grid" id="grid">${cards}</div>
-<div class="empty" id="empty" hidden>No results found. Try another search or category.</div>
+<div class="g-grid" id="grid">${cards}</div>
+<div class="g-empty" id="empty" hidden>
+<p>No styles match your search.</p>
+<button type="button" class="g-btn" id="clear-filters">Clear filters</button>
 </div>
 </section>
 
-<section class="setup-section" id="claude-setup" aria-labelledby="setup-title">
-<div class="wrap">
-<div class="setup-card">
-<div class="setup-top">
-<div>
-<span class="setup-label">CLAUDE CODE SKILL</span>
-<h2 id="setup-title">Install with one command, apply it to your project</h2>
-<p>Once the skill is installed, just name any style inside Claude Code to start applying it.</p>
-</div>
-<a class="btn-plain" href="compare/">Compare styles →</a>
-</div>
-<div class="command-box">
-<code id="setup-command">${escapeHtml(INSTALL_COMMAND)}</code>
-<button type="button" class="btn small" id="copy-setup">Copy</button>
-</div>
-<div class="example-prompts">
-<span>Examples:</span>
-<code>"Apply the Airbnb style to this project"</code>
-<code>"Apply the ESTÜ Yemekhane style to this project"</code>
-<code>"Extract a style from this project and submit it"</code>
-</div>
-</div>
-</div>
+<section class="g-steps" id="install" aria-label="How it works">
+${STEPS.map(([num, title, text, code]) => `<div class="g-step"><span class="g-step-n">${num}</span><h3>${title}</h3><p>${text}</p><code>${escapeHtml(code)}</code></div>`).join('')}
+<div class="g-command"><span class="g-command-label">Install the Claude Code skill</span><code id="setup-command">${escapeHtml(INSTALL_COMMAND)}</code><button type="button" class="g-copy" id="copy-setup">Copy</button></div>
 </section>`;
 
   return page({
@@ -151,7 +133,6 @@ export function homePage(styles) {
     body,
     scripts: ['home.js'],
     active: 'home',
-    counts,
-    bodyClass: 'view-desktop',
+    chrome: 'gallery',
   });
 }

@@ -84,7 +84,7 @@ test('build: data.json and styles copy', async () => {
   await build(ROOT, out);
   const data = JSON.parse(fs.readFileSync(path.join(out, 'data.json'), 'utf8'));
   assert.equal(data.length, 3);
-  assert.deepEqual(Object.keys(data[0]).sort(), ['description', 'id', 'name', 'tags', 'theme', 'type', 'owner'].sort());
+  assert.deepEqual(Object.keys(data[0]).sort(), ['category', 'description', 'fonts', 'hue', 'id', 'mode', 'name', 'owner', 'profile', 'tags', 'theme', 'type'].sort());
   assert.ok(data[0].theme.bg);
   assert.ok(fs.existsSync(path.join(out, 'styles', 'alpha', 'DESIGN.md')));
   assert.ok(fs.existsSync(path.join(out, 'styles', 'alpha', 'icons', 'circle.svg')));

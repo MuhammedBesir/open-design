@@ -1,3 +1,5 @@
+import { isCategory } from './classify.mjs';
+
 const ID_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const TYPES = new Set(['original', 'inspired']);
 
@@ -87,5 +89,8 @@ export function validateStyleJson(json, id) {
   attributionValidate(errors, json.attribution);
   previewValidate(errors, json.preview);
   if (json.manual !== undefined && typeof json.manual !== 'boolean') errors.push('The manual field must be true or false.');
+  if (json.category !== undefined && !isCategory(json.category)) {
+    errors.push('The category field must be one of the supported gallery categories when present.');
+  }
   return errors;
 }
