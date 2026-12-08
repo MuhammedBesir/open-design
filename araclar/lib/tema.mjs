@@ -201,7 +201,7 @@ function hexYap(c) {
 }
 
 // Güvenlik: ham girdi yerine ayrıştırılmış sayılardan yeniden yazılan, kanonik renk döner.
-function renkYaz(c) {
+export function renkYaz(c) {
   const k = v => Math.min(255, Math.max(0, Math.round(Number(v) || 0)));
   const a = Math.min(1, Math.max(0, Number.isFinite(Number(c.a)) ? Number(c.a) : 1));
   if (a >= 1) return hexYap({ r: k(c.r), g: k(c.g), b: k(c.b) });

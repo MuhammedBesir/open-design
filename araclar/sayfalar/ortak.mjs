@@ -1,4 +1,4 @@
-import { temaCoz, fontlar, tokenCoz, kontrast, parseColor } from '../lib/tema.mjs';
+import { temaCoz, fontlar, tokenCoz, kontrast, parseColor, renkYaz } from '../lib/tema.mjs';
 import { vitrinHtml } from '../../site/vitrin.js';
 
 export const SITE_AD = 'Tasarım Stilleri';
@@ -52,10 +52,18 @@ function renkListele(tokens, renkler, onEk = '') {
   for (const [ad, deger] of Object.entries(renkler || {})) {
     if (ad === 'dark' || duzNesne(deger)) continue;
     const cozulmus = tokenCoz(tokens, deger);
-    if (parseColor(cozulmus) === null) continue;
-    liste.push({ ad: `${onEk}${ad}`, deger: cozulmus });
+    const renk = parseColor(cozulmus);
+    if (renk === null) continue;
+    // Güvenlik: ham değer yerine kanonik renk.
+    liste.push({ ad: `${onEk}${ad}`, deger: renkYaz(renk) });
   }
   return liste;
+}
+
+// Güvenlik: CSS'e gidecek değer kalıba uymuyorsa boş döner.
+function guvenli(deger, kalip) {
+  const s = String(deger ?? '').trim();
+  return kalip.test(s) ? s : '';
 }
 
 export function stilBilgisi(stil) {
@@ -72,9 +80,9 @@ export function stilBilgisi(stil) {
     if (!duzNesne(kayit)) continue;
     typo.push({
       ad,
-      font: tokenCoz(stil.tokens, kayit.fontFamily ?? kayit.font_family ?? ''),
-      boyut: tokenCoz(stil.tokens, kayit.fontSize ?? kayit.font_size ?? ''),
-      agirlik: tokenCoz(stil.tokens, kayit.fontWeight ?? kayit.font_weight ?? ''),
+      font: guvenli(tokenCoz(stil.tokens, kayit.fontFamily ?? kayit.font_family ?? ''), /^[\p{L}\p{N} ,'"._-]+$/u),
+      boyut: guvenli(tokenCoz(stil.tokens, kayit.fontSize ?? kayit.font_size ?? ''), /^\d+(\.\d+)?(px|rem|em)?$/),
+      agirlik: guvenli(tokenCoz(stil.tokens, kayit.fontWeight ?? kayit.font_weight ?? ''), /^\d{1,4}$|^(normal|bold)$/),
     });
     if (typo.length >= 14) break;
   }
