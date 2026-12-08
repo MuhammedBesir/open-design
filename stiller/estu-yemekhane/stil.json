@@ -1,0 +1,12 @@
+{
+  "ad": "ESTÜ Yemekhane",
+  "tur": "ozgun",
+  "sahip": "MuhammedBesir",
+  "tarif": "Telefon öncelikli, turuncu başlık bandı ve beyaz yuvarlak kartlar.",
+  "etiketler": ["telefon", "açık", "turuncu"],
+  "kaynak": { "ad": "ESTÜ Yemekhane", "url": "https://github.com/MuhammedBesir/estu_yemekhane" },
+  "alinti": null,
+  "lisans": "MIT",
+  "elle": true,
+  "vitrin": { "baslik": "primary" }
+}

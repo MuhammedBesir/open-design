@@ -1,0 +1,59 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f2542d">
+<title>Ana sayfa — ESTÜ Yemekhane</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../stil.css">
+<script>/* ?tema=koyu | acik ile temayi zorla */
+(function(){var t=new URLSearchParams(location.search).get('tema');
+ if(t==='koyu'||t==='acik')document.documentElement.setAttribute('data-tema',t);})();
+</script></head><body>
+
+<div class="hd"><div class="r1"><div><div class="hi">Merhaba,</div><div class="nm">8 Aralık Salı</div></div>
+ <div style="display:flex;gap:8px"><a class="ib" href="#" aria-label="Yenile"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/></svg></a>
+ <a class="ib" href="menu.html" aria-label="Menüde ara"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a></div></div></div>
+<div class="wal">
+ <div class="r"><div><div class="l">Kampüs Kart bakiyesi</div><div class="v">1.250,00 ₺</div></div>
+  </div>
+ <div class="sub"><span class="dot"></span>Sıradaki: <b>Yarın öğle</b> · 2 No'lu Yemekhane</div>
+</div>
+
+<div class="sec"><div class="st"><h3>Günler</h3><a href="menu.html">Tüm menü</a></div></div>
+<div class="days" id="days">
+ <a href="#" data-gun="2026-12-08" class="day on today"><div class="w">Bugün</div><div class="n">8</div><div class="ds"><i></i><i></i></div></a>
+ <a href="#" data-gun="2026-12-09" class="day"><div class="w">Çar</div><div class="n">9</div><div class="ds"><i></i></div></a>
+ <a href="#" data-gun="2026-12-10" class="day"><div class="w">Per</div><div class="n">10</div><div class="ds"></div></a>
+ <a href="#" data-gun="2026-12-11" class="day"><div class="w">Cum</div><div class="n">11</div><div class="ds"><i></i><i></i><i></i></div></a>
+ <a href="#" data-gun="2026-12-12" class="day"><div class="w">Cmt</div><div class="n">12</div><div class="ds"></div></a>
+ <a href="#" data-gun="2026-12-13" class="day"><div class="w">Paz</div><div class="n">13</div><div class="ds"><i></i></div></a>
+</div>
+<div class="sec gunp" data-gun="2026-12-08">
+ <div class="st"><h3>Bugünün menüsü</h3><span class="lnk" onclick="this.parentNode.nextElementSibling.classList.toggle('acik')" style="cursor:pointer">1.840 kcal</span></div>
+ <div class="grid">
+  <div class="dish"><div class="ic" style="background:#fff3d6"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d99a00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18a9 9 0 0 1-18 0Z"/><path d="M8 7c0-1 1-1.5 1-2.5M12 7c0-1 1-1.5 1-2.5"/></svg></div>
+   <div class="k">Çorba</div><div class="n">Mercimek çorbası</div><div class="c">120 kcal</div></div>
+  <div class="dish"><div class="ic" style="background:#ffe6de"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f2542d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/></svg></div>
+   <div class="k">Ana yemek</div><div class="n">İzmir köfte</div><div class="c">450 kcal</div></div>
+  <div class="dish"><div class="ic" style="background:#e6f0ff"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3b6fd8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14c2-1 3 1 5 0s3-2 5-1 3 1 6 0"/><path d="M4 18c2-1 3 1 5 0s3-2 5-1 3 1 6 0"/><path d="M4 10c2-1 3 1 5 0s3-2 5-1 3 1 6 0"/></svg></div>
+   <div class="k">Yan yemek</div><div class="n">Pirinç pilavı</div><div class="c">280 kcal</div></div>
+  <div class="dish"><div class="ic" style="background:#e5f7ee"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#14a05a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8c-3-2-8-1-8 5 0 4 3 8 5 8 1 0 2-1 3-1s2 1 3 1c2 0 5-4 5-8 0-6-5-7-8-5Z"/><path d="M12 8c0-2 1-4 3-5"/></svg></div>
+   <div class="k">Tatlı</div><div class="n">Sütlaç</div><div class="c">210 kcal</div></div>
+ </div>
+ <div class="st"><h3>Öğünlerin</h3></div>
+ <div class="meal">
+  <div class="mr"><div class="ico" style="background:#fff3d6"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d99a00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18a9 9 0 0 1-18 0Z"/><path d="M8 7c0-1 1-1.5 1-2.5M12 7c0-1 1-1.5 1-2.5"/></svg></div>
+   <div class="t"><b>Mercimek Çorbası yemeği</b><span>Öğle · 2 No'lu · 0 ₺</span></div><span class="tag ok">✓ Rezerve</span></div>
+  <div class="mr"><div class="ico" style="background:#ffe6de"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f2542d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/></svg></div>
+   <div class="t"><b>İzmir Köfte yemeği</b><span>Akşam · rezerve yok</span></div><a class="tag go" href="#">+ Ekle</a></div>
+  <div class="mr"><div class="ico" style="background:#e9e6ff"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5b4bd6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l-1.5 17a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1Z"/><path d="M5.5 8h13"/></svg></div>
+   <div class="t"><b>Ayran yemeği</b><span>Öğle · 2 No'lu · 15 ₺</span></div><span class="tag ok">✓ Rezerve</span></div>
+ </div>
+</div>
+<div class="tab"><nav>
+ <a href="ana.html" class="on"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1Z"/></svg>Ana sayfa</a>
+ <a href="menu.html"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8M5 3v4a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2 0-4 2-4 6v4h4"/></svg>Menü</a>
+ <a href="#"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Rezervasyon</a>
+ <a href="#"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Hesap</a>
+</nav></div>
+</body></html>
