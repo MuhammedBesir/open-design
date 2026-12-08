@@ -269,13 +269,15 @@ function typeEntries(tokens) {
   return isObject(tokens?.typography) ? tokens.typography : {};
 }
 
+export const FONT_FAMILY_RE = /^[\p{L}\p{N} ,'"._-]+$/u;
+
 function typeFamily(tokens, entry) {
   if (entry === undefined || entry === null) return undefined;
   let family = typeof entry === 'string' ? entry : entry.fontFamily ?? entry.font_family ?? entry.family;
   if (typeof family !== 'string' || !family.trim()) return undefined;
   family = resolveToken(tokens, family).trim();
   // Security: only letters, digits, spaces, quotes, commas, hyphens, dots and underscores are allowed.
-  if (!family || !/^[\p{L}\p{N} ,'"._-]+$/u.test(family)) return undefined;
+  if (!family || !FONT_FAMILY_RE.test(family)) return undefined;
   return family;
 }
 

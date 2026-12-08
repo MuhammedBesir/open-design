@@ -1,4 +1,4 @@
-import { resolveTheme, fonts, resolveToken, contrast, parseColor, formatColor } from '../lib/theme.mjs';
+import { resolveTheme, fonts, resolveToken, contrast, parseColor, formatColor, FONT_FAMILY_RE } from '../lib/theme.mjs';
 import { legacyShowcaseHtml } from '../../site/showcase.js';
 
 export const SITE_NAME = 'Open Design';
@@ -81,7 +81,7 @@ export function styleInfo(style) {
     if (!isPlainObject(entry)) continue;
     typeScale.push({
       name,
-      font: safeCss(resolveToken(style.tokens, entry.fontFamily ?? entry.font_family ?? ''), /^[\p{L}\p{N} ,'"._-]+$/u),
+      font: safeCss(resolveToken(style.tokens, entry.fontFamily ?? entry.font_family ?? ''), FONT_FAMILY_RE),
       size: safeCss(resolveToken(style.tokens, entry.fontSize ?? entry.font_size ?? ''), /^\d+(\.\d+)?(px|rem|em)?$/),
       weight: safeCss(resolveToken(style.tokens, entry.fontWeight ?? entry.font_weight ?? ''), /^\d{1,4}$|^(normal|bold)$/),
     });
