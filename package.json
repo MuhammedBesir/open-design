@@ -10,7 +10,7 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node --test",
+    "test": "node --test \"test/*.test.mjs\"",
     "check": "node scripts/check.mjs",
     "import": "node scripts/import.mjs"
   },
