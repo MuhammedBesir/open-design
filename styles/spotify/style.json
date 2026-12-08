@@ -1,0 +1,16 @@
+{
+  "name": "Spotify",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "A dark, immersive music-player UI on charcoal surfaces (#121212-#1f1f1f) where Spotify Green (#1ed760) and album art carry all the color.",
+  "tags": [],
+  "source": {
+    "name": "Spotify"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/spotify",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

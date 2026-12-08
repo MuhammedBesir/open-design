@@ -1,0 +1,11 @@
+{
+  "name": "<b>&\"x\"</b>",
+  "type": "original",
+  "owner": "Test <script>alert(1)</script>",
+  "description": "A very long description text containing quotes \" and <img src=x> that pushes well past the 160-character limit. Repeat repeat repeat repeat repeat repeat repeat repeat repeat repeat repeat repeat repeat repeat repeat repeat repeat repeat repeat repeat repeat repeat repeat.",
+  "tags": [
+    "dark"
+  ],
+  "attribution": null,
+  "license": "MIT"
+}

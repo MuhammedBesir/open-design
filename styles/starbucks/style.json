@@ -1,0 +1,16 @@
+{
+  "name": "Starbucks",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "A warm retail flagship system alternating cream canvases (#f2f0eb/#edebe9) with Starbucks Green (#006241) accents and the SoDoSans typeface.",
+  "tags": [],
+  "source": {
+    "name": "Starbucks"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/starbucks",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

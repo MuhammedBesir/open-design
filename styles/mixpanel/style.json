@@ -1,0 +1,18 @@
+{
+  "name": "Mixpanel",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "An analysis of Mixpanel's design language — a pale, hairline-ruled analytics brand set in Garnett, with graphite and soft-grey pill buttons, prismatic…",
+  "tags": [
+    "light"
+  ],
+  "source": {
+    "name": "Mixpanel"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/mixpanel",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Webflow",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "An inspired interpretation of Webflow's design language — a visual web development platform whose surface contrasts a deep near-black `#080808` primary…",
+  "tags": [
+    "light"
+  ],
+  "source": {
+    "name": "Webflow"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/webflow",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

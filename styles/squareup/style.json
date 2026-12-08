@@ -1,0 +1,18 @@
+{
+  "name": "Square",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "An inspired interpretation of Square's design language — a humanistic commerce platform that pairs a custom high-contrast display serif with confident…",
+  "tags": [
+    "light"
+  ],
+  "source": {
+    "name": "Square"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/squareup",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

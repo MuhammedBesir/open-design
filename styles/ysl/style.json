@@ -1,0 +1,18 @@
+{
+  "name": "YSL",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "An analysis of Saint Laurent's design language — a severe black-on-white luxury storefront where the interface all but disappears behind photography, set…",
+  "tags": [
+    "light"
+  ],
+  "source": {
+    "name": "YSL"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/ysl",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

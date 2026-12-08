@@ -4,11 +4,19 @@
   "cleanUrls": true,
   "headers": [
     {
-      "source": "/stiller/(.*)",
+      "source": "/styles/(.*)",
       "headers": [
         { "key": "Content-Security-Policy", "value": "sandbox allow-scripts" },
         { "key": "X-Content-Type-Options", "value": "nosniff" }
       ]
     }
+  ],
+  "redirects": [
+    { "source": "/stil/:path*", "destination": "/style/:path*", "permanent": true },
+    { "source": "/stiller/:path*", "destination": "/styles/:path*", "permanent": true },
+    { "source": "/karsilastir/:path*", "destination": "/compare/:path*", "permanent": true },
+    { "source": "/karsilastir", "destination": "/compare", "permanent": true },
+    { "source": "/indir/:path*", "destination": "/download/:path*", "permanent": true },
+    { "source": "/veri.json", "destination": "/data.json", "permanent": true }
   ]
 }

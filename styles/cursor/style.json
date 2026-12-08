@@ -1,0 +1,18 @@
+{
+  "name": "Cursor",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "An AI-first code editor whose marketing site reads like a quietly-confident developer-tools brand with a warm-cream editorial canvas (`#f7f7f4`) instead of…",
+  "tags": [
+    "light"
+  ],
+  "source": {
+    "name": "Cursor"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/cursor",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

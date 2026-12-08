@@ -1,0 +1,16 @@
+{
+  "name": "Mastercard",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "A warm editorial-commerce system on putty-cream (#F3F0EE) with oversized pill radii, circular orbit imagery, and signal-orange accents.",
+  "tags": [],
+  "source": {
+    "name": "Mastercard"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/mastercard",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

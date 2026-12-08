@@ -1,0 +1,18 @@
+{
+  "name": "Langchain",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "An analysis of LangChain's design language — a near-black engineering site lit in pale ice blue, where ultra-light TWK Lausanne headlines meet a monospaced…",
+  "tags": [
+    "dark"
+  ],
+  "source": {
+    "name": "Langchain"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/langchain",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Hugging Face",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "An analysis of Hugging Face's design language — a white, developer-dense hub built from Tailwind grays, where black pill and rounded-rectangle buttons carry…",
+  "tags": [
+    "light"
+  ],
+  "source": {
+    "name": "Hugging Face"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/huggingface",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Anthropic",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "An analysis of Anthropic's design language — a quiet, editorial research-lab site on warm ivory paper, where a sans-bold lead phrase runs straight into a…",
+  "tags": [
+    "light"
+  ],
+  "source": {
+    "name": "Anthropic"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/anthropic",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

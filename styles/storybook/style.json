@@ -1,0 +1,18 @@
+{
+  "name": "Storybook",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "An analysis of Storybook's design language — a developer-tool site that opens on a midnight-navy home page lit by pink, orange and blue glows, then switches…",
+  "tags": [
+    "light"
+  ],
+  "source": {
+    "name": "Storybook"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/storybook",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

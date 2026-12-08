@@ -1,0 +1,18 @@
+{
+  "name": "Deloitte",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "An inspired interpretation of Deloitte's design language — a conservative global-consultancy system built on charcoal navigation, photographic hero scrims,…",
+  "tags": [
+    "light"
+  ],
+  "source": {
+    "name": "Deloitte"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/deloitte",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

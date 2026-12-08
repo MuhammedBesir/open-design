@@ -1,0 +1,11 @@
+{
+  "name": "Zebra",
+  "type": "original",
+  "owner": "Test",
+  "description": "An original test style.",
+  "tags": [
+    "light"
+  ],
+  "attribution": null,
+  "license": "MIT"
+}

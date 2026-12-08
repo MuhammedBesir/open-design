@@ -1,0 +1,18 @@
+{
+  "name": "Expo",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "A React Native developer-platform whose marketing site reads like a quietly-confident infrastructure brand.",
+  "tags": [
+    "light"
+  ],
+  "source": {
+    "name": "Expo"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/expo",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

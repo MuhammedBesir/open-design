@@ -1,0 +1,16 @@
+{
+  "name": "Lamborghini",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "A cathedral-of-darkness automotive system: true black canvas, surgical white type, and Lamborghini Gold (#FFC000) accents for nocturnal-luxury drama.",
+  "tags": [],
+  "source": {
+    "name": "Lamborghini"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/lamborghini",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

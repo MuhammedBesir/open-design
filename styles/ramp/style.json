@@ -1,0 +1,18 @@
+{
+  "name": "Ramp",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "An analysis of Ramp's design language — a quiet, near-monochrome finance system on white and warm stone surfaces, set entirely in one regular-weight…",
+  "tags": [
+    "light"
+  ],
+  "source": {
+    "name": "Ramp"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/ramp",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

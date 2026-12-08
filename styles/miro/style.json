@@ -1,0 +1,18 @@
+{
+  "name": "Miro",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "Miro presents itself as the AI-powered visual workspace through a confident, almost playful brand voice — anchored by its signature canary yellow…",
+  "tags": [
+    "light"
+  ],
+  "source": {
+    "name": "Miro"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/miro",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

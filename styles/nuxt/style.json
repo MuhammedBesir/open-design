@@ -1,0 +1,18 @@
+{
+  "name": "Nuxt",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "An analysis of Nuxt's design language — a dark-native developer site on near-black neutrals, where Outfit display headlines, a single mint-green accent and…",
+  "tags": [
+    "dark"
+  ],
+  "source": {
+    "name": "Nuxt"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/nuxt",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Lovable",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "A warm, approachable developer-tool site on a creamy parchment canvas (#f7f4ed) with near-black text and a humanist Camera Plain typeface.",
+  "tags": [],
+  "source": {
+    "name": "Lovable"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/lovable",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

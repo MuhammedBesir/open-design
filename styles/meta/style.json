@@ -1,0 +1,18 @@
+{
+  "name": "Meta",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "Meta's design system spans hardware commerce (Quest VR, Ray-Ban Meta AI glasses) and brand surfaces with a confident product-merchandising voice.",
+  "tags": [
+    "light"
+  ],
+  "source": {
+    "name": "Meta"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/meta",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

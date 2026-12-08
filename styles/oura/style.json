@@ -1,0 +1,18 @@
+{
+  "name": "Oura",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "An analysis of Oura's design language — a warm-paper wellness system that pairs a high-contrast Editorial serif with a quiet grotesque sans, wraps every…",
+  "tags": [
+    "light"
+  ],
+  "source": {
+    "name": "Oura"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/oura",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 MuhammedBesir ve katkıda bulunanlar
+Copyright (c) 2026 MuhammedBesir and contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -22,12 +22,12 @@ SOFTWARE.
 
 ---------------------------------------------------------------------------
 
-"tur": "esinlenilmis" olan ve "alinti" alanında awesome-design-md geçen
-stillerin DESIGN.md dosyaları şu projeden alınmıştır:
+The DESIGN.md files for styles with "type": "inspired" that credit
+awesome-design-md in their "attribution" field are sourced from:
 https://github.com/VoltAgent/awesome-design-md
 
 MIT License
 
 Copyright (c) 2026 VoltAgent
 
-(Lisans metni yukarıdakiyle aynıdır.)
+(Same license text as above.)

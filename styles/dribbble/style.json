@@ -1,0 +1,18 @@
+{
+  "name": "Dribbble",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "An analysis of Dribbble's design language — a white, gallery-first marketplace set in Mona Sans, where near-black ink pills carry every action, a single…",
+  "tags": [
+    "light"
+  ],
+  "source": {
+    "name": "Dribbble"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/dribbble",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

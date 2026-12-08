@@ -1,0 +1,16 @@
+{
+  "name": "Sanity",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "A nocturnal developer-content platform on near-black (#0b0b0b) with machined waldenburgNormal headlines and IBM Plex Mono technical labels.",
+  "tags": [],
+  "source": {
+    "name": "Sanity"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/sanity",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

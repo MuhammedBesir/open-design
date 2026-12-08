@@ -1,0 +1,18 @@
+{
+  "name": "Retool",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "An analysis of Retool's design language — a warm charcoal-and-bone site with light Saans headlines, Px Grotesk labels, bone pill buttons, hairline grids, a…",
+  "tags": [
+    "dark"
+  ],
+  "source": {
+    "name": "Retool"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/retool",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "ESTÜ Yemekhane",
+  "type": "original",
+  "owner": "MuhammedBesir",
+  "description": "Phone-first cafeteria tracking app identity — orange header band, white rounded cards, dark navy accents, and pastel category-icon tiles.",
+  "tags": [
+    "mobile",
+    "light",
+    "orange"
+  ],
+  "source": {
+    "name": "ESTÜ Yemekhane",
+    "url": "https://github.com/MuhammedBesir/estu_yemekhane"
+  },
+  "attribution": null,
+  "license": "MIT",
+  "manual": true,
+  "preview": {
+    "header": "primary"
+  }
+}

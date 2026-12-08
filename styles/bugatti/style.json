@@ -1,0 +1,18 @@
+{
+  "name": "Bugatti",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "An austere luxury-automotive interface that uses near-pure black canvas, white uppercase letterspaced display, and full-bleed automotive photography as the…",
+  "tags": [
+    "dark"
+  ],
+  "source": {
+    "name": "Bugatti"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/bugatti",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

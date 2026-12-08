@@ -1,0 +1,18 @@
+{
+  "name": "Uber",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "An inspired interpretation of Uber's design language — a transportation-and-delivery super-app brand whose web surface is a black-and-white duet, framed by…",
+  "tags": [
+    "light"
+  ],
+  "source": {
+    "name": "Uber"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/uber",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

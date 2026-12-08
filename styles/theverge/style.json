@@ -1,0 +1,16 @@
+{
+  "name": "The Verge",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "A loud editorial-tech system on an almost-black canvas (#131313) with heavy Manuka display type, acid-mint (#3cffd0) and ultraviolet (#5200ff) accents, and saturated story tiles.",
+  "tags": [],
+  "source": {
+    "name": "The Verge"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/theverge",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

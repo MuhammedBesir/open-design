@@ -1,0 +1,18 @@
+{
+  "name": "Gamma",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "An analysis of Gamma's design language — a dreamlike presentation-tool brand that travels from a starry navy night through bright sky gradients to a dusk…",
+  "tags": [
+    "light"
+  ],
+  "source": {
+    "name": "Gamma"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/gamma",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

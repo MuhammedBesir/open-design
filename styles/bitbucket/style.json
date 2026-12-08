@@ -1,0 +1,18 @@
+{
+  "name": "Bitbucket",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "An analysis of Bitbucket's design language — Atlassian's code-hosting product told on a bright white canvas in one saturated blue, with soft-geometric…",
+  "tags": [
+    "light"
+  ],
+  "source": {
+    "name": "Bitbucket"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/bitbucket",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Shopify",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "An inspired interpretation of Shopifi's design language — a cinematic commerce platform that runs two parallel design tracks.",
+  "tags": [],
+  "source": {
+    "name": "Shopify"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/shopify",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

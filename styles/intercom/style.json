@@ -1,0 +1,18 @@
+{
+  "name": "Intercom",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "An editorial customer-service marketing canvas built around a soft cream-white ground, charcoal type set in Saans (Intercom's proprietary geometric sans),…",
+  "tags": [
+    "light"
+  ],
+  "source": {
+    "name": "Intercom"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/intercom",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

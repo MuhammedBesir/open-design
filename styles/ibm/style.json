@@ -1,0 +1,18 @@
+{
+  "name": "IBM",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "An enterprise-marketing canvas faithful to Carbon Design System: white surfaces, charcoal type, IBM Blue (#0f62fe) as the single confident accent, and a…",
+  "tags": [
+    "light"
+  ],
+  "source": {
+    "name": "IBM"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/ibm",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

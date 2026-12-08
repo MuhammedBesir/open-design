@@ -1,0 +1,18 @@
+{
+  "name": "BMW",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "BMW's corporate site — distinct from BMW M's motorsport-bombastic variant, this is a measured and settled corporate-automotive interface.",
+  "tags": [
+    "light"
+  ],
+  "source": {
+    "name": "BMW"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/bmw",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

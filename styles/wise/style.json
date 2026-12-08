@@ -1,0 +1,18 @@
+{
+  "name": "Wise",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "An inspired interpretation of Wise's design language — a global money-transfer brand whose surface combines an unusually heavy near-black display sans…",
+  "tags": [
+    "light"
+  ],
+  "source": {
+    "name": "Wise"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/wise",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

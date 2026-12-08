@@ -1,0 +1,16 @@
+{
+  "name": "Revolut",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "|",
+  "tags": [],
+  "source": {
+    "name": "Revolut"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/revolut",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

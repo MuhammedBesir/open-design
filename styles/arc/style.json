@@ -1,0 +1,18 @@
+{
+  "name": "Arc",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "An analysis of Arc's design language — a single-page farewell letter that opens on a near-black band of handwritten signatures, tears along a scalloped edge…",
+  "tags": [
+    "light"
+  ],
+  "source": {
+    "name": "Arc"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/arc",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

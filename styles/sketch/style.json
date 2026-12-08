@@ -1,0 +1,18 @@
+{
+  "name": "Sketch",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "An analysis of Sketch's design language — a calm, designer-first Mac brand that sets Reckless serif headlines over Inter on soft grey canvases, uses glossy…",
+  "tags": [
+    "light"
+  ],
+  "source": {
+    "name": "Sketch"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/sketch",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

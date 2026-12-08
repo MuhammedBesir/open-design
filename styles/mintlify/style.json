@@ -1,0 +1,18 @@
+{
+  "name": "Mintlify",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "Mintlify presents documentation infrastructure with a dual-mode aesthetic — atmospheric sky-gradient marketing heroes (cloud illustration backdrops, soft…",
+  "tags": [
+    "light"
+  ],
+  "source": {
+    "name": "Mintlify"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/mintlify",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

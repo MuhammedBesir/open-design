@@ -1,0 +1,11 @@
+{
+  "name": "Alpha",
+  "type": "original",
+  "owner": "Test",
+  "description": "The first test style.",
+  "tags": [
+    "light"
+  ],
+  "attribution": null,
+  "license": "MIT"
+}

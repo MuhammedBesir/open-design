@@ -1,0 +1,18 @@
+{
+  "name": "Midjourney",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "An analysis of Midjourney's design language — a two-faced system: a midnight-indigo landing page set in JetBrains Mono under a warped ASCII-art wordmark,…",
+  "tags": [
+    "dark"
+  ],
+  "source": {
+    "name": "Midjourney"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/midjourney",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Supabase",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "An inspired interpretation of Supabaze's design language — an open-source database platform built on a clean white-and-near-black system with a single…",
+  "tags": [],
+  "source": {
+    "name": "Supabase"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/supabase",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

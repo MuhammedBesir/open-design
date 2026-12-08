@@ -1,0 +1,16 @@
+{
+  "name": "Tesla",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "A radical-subtraction automotive showroom: full-viewport car photography, near-zero chrome, a single action blue (#3E6AE1), and white space as the design.",
+  "tags": [],
+  "source": {
+    "name": "Tesla"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/tesla",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

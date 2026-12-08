@@ -1,0 +1,16 @@
+{
+  "name": "Sentry",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "An inspired interpretation of Sentri's design language — a developer-tools brand built on a deep purple-violet midnight canvas, electric lime accents, and a…",
+  "tags": [],
+  "source": {
+    "name": "Sentry"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/sentry",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

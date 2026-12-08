@@ -1,0 +1,18 @@
+{
+  "name": "Databricks",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "An analysis of Databricks's design language — an enterprise data platform site that alternates white and warm-stone bands with deep navy-teal sections, sets…",
+  "tags": [
+    "light"
+  ],
+  "source": {
+    "name": "Databricks"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/databricks",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

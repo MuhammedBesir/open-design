@@ -1,0 +1,18 @@
+{
+  "name": "Vodafone",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "An inspired interpretation of Vodafone's design language — a telecom super-brand whose web surface alternates between editorial photography hero bands with…",
+  "tags": [
+    "light"
+  ],
+  "source": {
+    "name": "Vodafone"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/vodafone",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Composio",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "A developer-tools brand for AI-agent tool integration whose marketing surfaces lean into a dark, technical aesthetic with a single deep-electric-blue…",
+  "tags": [
+    "dark"
+  ],
+  "source": {
+    "name": "Composio"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/composio",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

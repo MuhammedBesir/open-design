@@ -1,0 +1,18 @@
+{
+  "name": "SAP",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "An analysis of SAP's design language — an enterprise system that keeps almost everything on white and spends its structure on two greys and one blue.",
+  "tags": [
+    "light"
+  ],
+  "source": {
+    "name": "SAP"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/sap",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

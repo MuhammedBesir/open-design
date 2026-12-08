@@ -1,0 +1,14 @@
+{
+  "name": "Alpha",
+  "type": "inspired",
+  "owner": "Test",
+  "description": "An inspired test style.",
+  "tags": [
+    "light"
+  ],
+  "source": {
+    "name": "Alpha"
+  },
+  "attribution": null,
+  "license": "MIT"
+}

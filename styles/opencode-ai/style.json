@@ -1,0 +1,18 @@
+{
+  "name": "OpenCode",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "|",
+  "tags": [
+    "light"
+  ],
+  "source": {
+    "name": "OpenCode"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/opencode.ai",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

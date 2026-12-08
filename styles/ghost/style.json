@@ -1,0 +1,18 @@
+{
+  "name": "Ghost",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "An analysis of Ghost's design language — a confident open-source publishing brand set in bold Inter, moving through white, slate, navy and near-black bands,…",
+  "tags": [
+    "light"
+  ],
+  "source": {
+    "name": "Ghost"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/ghost",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

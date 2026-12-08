@@ -2,8 +2,8 @@
 version: alpha
 name: Minimal
 colors:
-  primary: "#123456" # ana renk
-  background: "#ffffff" # zemin
+  primary: "#123456" # main color
+  background: "#ffffff" # background
   ink: "#111111"
   on-primary: "#ffffff"
 typography:
@@ -19,4 +19,4 @@ rounded:
 
 # Minimal
 
-Önizleme için yeterli tokenlar.
+Enough tokens for a preview.

@@ -1,0 +1,18 @@
+{
+  "name": "PlanetScale",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "An analysis of PlanetScale's design language — a database site typeset like a plain-text manual, with one 16px monospace size on off-white, one-pixel boxes,…",
+  "tags": [
+    "light"
+  ],
+  "source": {
+    "name": "PlanetScale"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/planetscale",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

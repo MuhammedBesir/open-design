@@ -1,0 +1,11 @@
+{
+  "name": "Minimal",
+  "type": "original",
+  "owner": "Test",
+  "description": "A test style.",
+  "tags": [
+    "light"
+  ],
+  "attribution": null,
+  "license": "MIT"
+}

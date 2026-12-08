@@ -1,0 +1,18 @@
+{
+  "name": "GitBook",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "An analysis of GitBook's design language — a bright, paper-white documentation brand where warm near-black pill buttons do the work, a single hot orange…",
+  "tags": [
+    "light"
+  ],
+  "source": {
+    "name": "GitBook"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/gitbook",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

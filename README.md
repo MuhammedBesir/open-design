@@ -1,48 +1,48 @@
-# Tasarım Stilleri
+# Open Design
 
-**getdesign.md'nin ücretsiz ve açık kaynak benzeri.** 134 tasarım stilini canlı önizlemeleriyle bir arada gösterir. Beğendiğin stili tek cümleyle kendi projene uygularsın.
+**A free, open-source alternative to getdesign.md.** Browse 134 design styles with live previews in one place, and apply any style to your own project with a single prompt.
 
-👉 **Siteye göz at: [tasarim-stilleri.vercel.app](https://tasarim-stilleri.vercel.app)**
+👉 **Visit the site: [open-design-md.vercel.app](https://open-design-md.vercel.app)**
 
-![Ana sayfa](docs/gorseller/ana-sayfa.png)
+![Home page](docs/images/home.png)
 
-## Neler var?
+## What's inside?
 
-- **134 stil:** Airbnb, Apple, Notion, Linear, Stripe ve daha fazlasından esinlenilmiş stiller, ayrıca topluluğun özgün tasarımları.
-- **Canlı önizleme:** Her stil, aynı telefon ve masaüstü ekranında çizilir. Böylece stilleri kolayca kıyaslarsın.
-- **Karşılaştır:** Birkaç stili yan yana koy, hangisinin sana uyduğunu gör.
-- **Ücretsiz:** Üyelik, giriş ya da reklam yok. Her şey açık kaynak.
+- **134 styles:** Styles inspired by Airbnb, Apple, Notion, Linear, Stripe, and more, alongside original community designs. *(Inspired styles are unofficial and not affiliated with the respective brands.)*
+- **Live previews:** Every style is rendered on the same mobile and desktop frame so you can compare styles effortlessly.
+- **Compare:** Put multiple styles side by side to see which one fits your project best.
+- **Free:** No accounts, no sign-ups, no ads. Everything is open source.
 
-![Stilleri karşılaştır](docs/gorseller/karsilastir.png)
+![Compare styles](docs/images/compare.png)
 
-## İlk özgün stil: ESTÜ Yemekhane
+## First original style: ESTÜ Yemekhane
 
-Telefon öncelikli bir tasarım: turuncu başlık bandı, beyaz yuvarlak kartlar ve pastel kategori ikonları.
+A mobile-first design with an orange header band, white rounded cards, and pastel category icons.
 
-![ESTÜ Yemekhane](stiller/estu-yemekhane/ekranlar/demo.gif)
+![ESTÜ Yemekhane](styles/estu-yemekhane/screens/demo.gif)
 
-## Claude ile kullan
+## Use with Claude
 
-Önce skill'i bir kez kur:
+First, install the skill once:
 
 ```bash
-git clone https://github.com/MuhammedBesir/tasarim-stilleri ~/.tasarim-stilleri && mkdir -p ~/.claude/skills && ln -s ~/.tasarim-stilleri/skill/stil ~/.claude/skills/stil
+git clone https://github.com/MuhammedBesir/open-design ~/.open-design && mkdir -p ~/.claude/skills && ln -s ~/.open-design/skill/open-design ~/.claude/skills/open-design
 ```
 
-Sonra Claude Code'a şunlardan birini söylemen yeterli:
+Then simply tell Claude Code one of the following:
 
-- *"ESTÜ Yemekhane stilini bu projeye uygula"*
-- *"Bu projeden stil çıkar ve gönder"*
-- *"stripe.com sitesinden stil çıkar"*
+- *"Apply the ESTÜ Yemekhane style to this project"*
+- *"Extract a style from this project and submit it"*
+- *"Extract a style from stripe.com"*
 
-## Katkı ver
+## Contributing
 
-Kendi stilini eklemek ya da siteyi geliştirmek ister misin? [Katkı rehberine](KATKI.md) göz at. En kolay yolu Claude'a *"bu projeden stil çıkar ve gönder"* demek.
+Want to add your own style or improve the site? Check out the [Contributing Guide](CONTRIBUTING.md). The easiest way is to tell Claude *"extract a style from this project and submit it"*.
 
-## Teşekkürler
+## Thanks
 
-- [awesome-design-md](https://github.com/VoltAgent/awesome-design-md): esinlenilmiş stillerin DESIGN.md dosyaları (MIT)
-- [Google DESIGN.md](https://github.com/google-labs-code/design.md): stil dosyalarının biçimi
-- [dembrandt](https://github.com/dembrandt/dembrandt): sitelerden stil çıkarma aracı
+- [awesome-design-md](https://github.com/VoltAgent/awesome-design-md): DESIGN.md files for the inspired styles (MIT)
+- [Google DESIGN.md](https://github.com/google-labs-code/design.md): the format for style files
+- [dembrandt](https://github.com/dembrandt/dembrandt): tool for extracting styles from websites
 
-Lisans: [MIT](LICENSE)
+License: [MIT](LICENSE)

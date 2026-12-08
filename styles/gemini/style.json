@@ -1,0 +1,18 @@
+{
+  "name": "Gemini",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "An analysis of Gemini's design language — a signed-out AI chat shell on warm off-white, where a white left rail, one floating white prompt pill and a soft…",
+  "tags": [
+    "light"
+  ],
+  "source": {
+    "name": "Gemini"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/gemini",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

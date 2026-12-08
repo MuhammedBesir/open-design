@@ -1,0 +1,18 @@
+{
+  "name": "Notion",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "Notion presents itself as the all-in-one workspace through a confident, illustration-rich brand voice — anchored by a deep navy hero band…",
+  "tags": [
+    "light"
+  ],
+  "source": {
+    "name": "Notion"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/notion",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

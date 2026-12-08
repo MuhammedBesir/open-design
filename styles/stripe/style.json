@@ -1,0 +1,18 @@
+{
+  "name": "Stripe",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "An inspired interpretation of Stripi's design language — a financial-infrastructure brand built on a deep navy ink, an electric indigo primary, and a…",
+  "tags": [
+    "light"
+  ],
+  "source": {
+    "name": "Stripe"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/stripe",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

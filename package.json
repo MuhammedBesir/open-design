@@ -1,18 +1,18 @@
 {
-  "name": "tasarim-stilleri",
+  "name": "open-design",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "getdesign.md'nin ücretsiz ve açık kaynak benzeri: DESIGN.md stilleri, önizlemeler ve Claude Code skill'i.",
+  "description": "A free and open-source take on getdesign.md: DESIGN.md styles, live previews and a Claude Code skill.",
   "license": "MIT",
   "engines": {
     "node": ">=20"
   },
   "scripts": {
-    "build": "node araclar/derle.mjs",
+    "build": "node scripts/build.mjs",
     "test": "node --test",
-    "kontrol": "node araclar/kontrol.mjs",
-    "ice-aktar": "node araclar/ice-aktar.mjs"
+    "check": "node scripts/check.mjs",
+    "import": "node scripts/import.mjs"
   },
   "dependencies": {
     "fflate": "^0.8.4",

@@ -1,0 +1,18 @@
+{
+  "name": "DJI",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "An analysis of DJI's design language — a product-photography showroom for drones and cameras, where full-bleed studio renders sit in square,…",
+  "tags": [
+    "light"
+  ],
+  "source": {
+    "name": "DJI"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/dji",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Prisma",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "An analysis of Prisma's design language — a bright white developer-platform site built from soft-cornered white cards on a paper-grain canvas, near-black…",
+  "tags": [
+    "light"
+  ],
+  "source": {
+    "name": "Prisma"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/prisma",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

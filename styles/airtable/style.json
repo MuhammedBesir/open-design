@@ -1,0 +1,18 @@
+{
+  "name": "Airtable",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "A sober, editorial workflow-software interface anchored on white canvas and dark-ink type, where brand voltage comes from full-bleed signature cards in…",
+  "tags": [
+    "light"
+  ],
+  "source": {
+    "name": "Airtable"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/airtable",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

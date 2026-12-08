@@ -1,0 +1,16 @@
+{
+  "name": "ElevenLabs",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "A voice-AI brand whose marketing surfaces read like a quietly editorial print magazine.",
+  "tags": [],
+  "source": {
+    "name": "ElevenLabs"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/elevenlabs",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

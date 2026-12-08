@@ -1,0 +1,15 @@
+{
+  "name": "Gamma",
+  "type": "inspired",
+  "owner": "Test",
+  "description": "An inspired test style.",
+  "tags": [
+    "light"
+  ],
+  "source": {
+    "name": "Gamma Site",
+    "url": "https://example.com/gamma"
+  },
+  "attribution": null,
+  "license": "MIT"
+}

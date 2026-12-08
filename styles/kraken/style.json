@@ -1,0 +1,16 @@
+{
+  "name": "Kraken",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "A clean, trustworthy crypto-exchange system led by Kraken Purple (#7132f5) on white surfaces, with a proprietary display face and product UI set in IBM Plex Sans.",
+  "tags": [],
+  "source": {
+    "name": "Kraken"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/kraken",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}

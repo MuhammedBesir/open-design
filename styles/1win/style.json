@@ -1,0 +1,18 @@
+{
+  "name": "1win",
+  "type": "inspired",
+  "owner": "VoltAgent",
+  "description": "An analysis of 1win's design language — a near-black crypto casino and sportsbook built on Inter at heavy weights, where a vivid green action color and an…",
+  "tags": [
+    "dark"
+  ],
+  "source": {
+    "name": "1win"
+  },
+  "attribution": {
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/1win",
+    "license": "MIT"
+  },
+  "license": "MIT"
+}
