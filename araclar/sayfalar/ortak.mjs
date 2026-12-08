@@ -199,7 +199,7 @@ export function sayfa({ baslik, ekBas = '', govde, betikler = [], kok = '', akti
   const sinif = govdeSinif ? ` class="${kacir(govdeSinif)}"` : '';
   return `<!doctype html><html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>${kacir(baslik)} — ${SITE_AD}</title>
+<title>${baslik === SITE_AD ? SITE_AD : `${kacir(baslik)} — ${SITE_AD}`}</title>
 <link rel="icon" href="${kok}favicon.svg" type="image/svg+xml">
 <link rel="alternate icon" href="${kok}favicon.ico" sizes="32x32">
 ${SITE_FONT_LINK}
