@@ -1,4 +1,5 @@
 import { safeUrl } from '../lib/validate.mjs';
+import { generateExports } from '../lib/export.mjs';
 import { escapeHtml, page, styleInfo, showcaseHtml, fontLink } from './common.mjs';
 
 function typeLabel(type) {
@@ -83,11 +84,37 @@ function previewsHtml(files, id) {
 <iframe src="../../styles/${safeId}/previews/${escapeHtml(d)}" title="${escapeHtml(d)}" loading="lazy" sandbox="allow-scripts"></iframe></div>`).join('')}</div></section>`;
 }
 
+const EXPORT_TABS = [
+  { id: 'tailwind', label: 'Tailwind', file: 'tailwind.config.js' },
+  { id: 'css', label: 'CSS variables', file: 'tokens.css' },
+  { id: 'shadcn', label: 'shadcn/ui', file: 'shadcn.css' },
+  { id: 'tokens', label: 'Design tokens', file: 'tokens.json' },
+];
+
+function exportHtml(id, exportsMap, root) {
+  const safeId = escapeHtml(id);
+  const first = EXPORT_TABS[0];
+  const tabs = EXPORT_TABS.map((t, i) => `<button type="button" class="tab${i === 0 ? ' on' : ''}" role="tab" aria-selected="${i === 0 ? 'true' : 'false'}" data-export-tab="${t.id}" data-file="${escapeHtml(t.file)}" data-href="${root}download/${safeId}/${escapeHtml(t.file)}">${escapeHtml(t.label)}</button>`).join('');
+  const panels = EXPORT_TABS.map((t, i) => `<pre class="export-code" data-export-panel="${t.id}" role="tabpanel"${i === 0 ? '' : ' hidden'}><code>${escapeHtml(exportsMap[t.file] || '')}</code></pre>`).join('');
+  return `<section class="section" id="export"><h2>Export</h2>
+<div class="export-card">
+<div class="export-bar">
+<div class="tabs" role="tablist" aria-label="Export formats">${tabs}</div>
+<div class="export-actions">
+<button type="button" class="btn small" id="export-copy">Copy</button>
+<a class="btn small plain" id="export-download" href="${root}download/${safeId}/${escapeHtml(first.file)}" download="${escapeHtml(first.file)}">Download</a>
+</div>
+</div>
+${panels}
+</div></section>`;
+}
+
 export function stylePage(style, options = {}) {
   const j = style.json || {};
   const name = j.name || style.id;
   const info = options.info || styleInfo(style);
   const theme = info.theme;
+  const exportsMap = options.exports || generateExports(style.tokens, theme);
   const root = '../../';
   const safeId = escapeHtml(style.id);
   const tags = Array.isArray(j.tags) ? j.tags.filter(t => typeof t === 'string') : [];
@@ -137,6 +164,7 @@ ${paletteHtml(info.palette)}
 ${typeHtml(info.typeScale)}
 ${iconsHtml(style.files.icons, style.id)}
 ${screensHtml(style.files.screens, style.id)}
+${exportHtml(style.id, exportsMap, root)}
 ${actions}
 </div>`;
 

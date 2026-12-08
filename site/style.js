@@ -14,25 +14,34 @@
   }
 
   function copyText(text, successMessage) {
+    function fallback() {
+      var tmp = document.createElement('textarea');
+      tmp.value = text;
+      tmp.setAttribute('readonly', '');
+      tmp.style.position = 'fixed';
+      tmp.style.opacity = '0';
+      document.body.appendChild(tmp);
+      tmp.select();
+      try {
+        if (!document.execCommand('copy')) throw new Error('Copy failed');
+        notify(successMessage);
+      } finally {
+        tmp.remove();
+      }
+    }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       return navigator.clipboard.writeText(text).then(function () {
         notify(successMessage);
+      }).catch(function () {
+        fallback();
       });
     }
-    var tmp = document.createElement('textarea');
-    tmp.value = text;
-    tmp.setAttribute('readonly', '');
-    tmp.style.position = 'fixed';
-    tmp.style.opacity = '0';
-    document.body.appendChild(tmp);
-    tmp.select();
     try {
-      document.execCommand('copy');
-      notify(successMessage);
-    } finally {
-      tmp.remove();
+      fallback();
+      return Promise.resolve();
+    } catch (err) {
+      return Promise.reject(err);
     }
-    return Promise.resolve();
   }
 
   // Palette: click → copy
@@ -85,5 +94,51 @@
       switcher.querySelectorAll('button').forEach(function (x) { x.classList.remove('on'); });
       btn.classList.add('on');
     });
+  }
+
+  // Export tabs & copy
+  var exportSection = document.getElementById('export');
+  if (exportSection) {
+    var downloadLink = document.getElementById('export-download');
+    var copyBtn = document.getElementById('export-copy');
+    var tabs = exportSection.querySelectorAll('[data-export-tab]');
+    var panels = exportSection.querySelectorAll('[data-export-panel]');
+
+    function activeTab() {
+      return exportSection.querySelector('[data-export-tab].on') || tabs[0];
+    }
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var target = tab.getAttribute('data-export-tab');
+        tabs.forEach(function (t) {
+          var on = t === tab;
+          t.classList.toggle('on', on);
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        panels.forEach(function (p) {
+          p.hidden = p.getAttribute('data-export-panel') !== target;
+        });
+        if (downloadLink) {
+          var href = tab.getAttribute('data-href');
+          var file = tab.getAttribute('data-file');
+          if (href) downloadLink.setAttribute('href', href);
+          if (file) downloadLink.setAttribute('download', file);
+        }
+      });
+    });
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        var current = activeTab();
+        var target = current ? current.getAttribute('data-export-tab') : '';
+        var file = current ? current.getAttribute('data-file') : 'Export';
+        var panel = exportSection.querySelector('[data-export-panel="' + target + '"]');
+        var text = panel ? panel.textContent : '';
+        copyText(text, file + ' copied').catch(function () {
+          notify('Could not copy');
+        });
+      });
+    }
   }
 })();

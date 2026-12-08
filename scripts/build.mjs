@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { zipSync } from 'fflate';
 import { readStyles } from './lib/read-style.mjs';
+import { generateExports } from './lib/export.mjs';
 import { styleInfo } from './pages/common.mjs';
 import { homePage } from './pages/home.mjs';
 import { stylePage } from './pages/style.mjs';
@@ -16,7 +17,7 @@ function copy(src, dest) {
   fs.cpSync(src, dest, { recursive: true });
 }
 
-function writeZip(styleDir, id) {
+function writeZip(styleDir, id, exportsMap = {}) {
   const entries = {};
   const walk = (dir, prefix) => {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -27,6 +28,9 @@ function writeZip(styleDir, id) {
     }
   };
   walk(styleDir, '');
+  for (const [filename, content] of Object.entries(exportsMap)) {
+    entries[`${id}/export/${filename}`] = new Uint8Array(Buffer.from(content, 'utf8'));
+  }
   return zipSync(entries, { level: 6 });
 }
 
@@ -78,8 +82,14 @@ export async function build(root = 'styles', out = 'dist') {
   styles.forEach((style, i) => {
     const info = infos[i];
     const dir = path.join(rootAbs, style.id);
+    const exportsMap = generateExports(style.tokens, info.theme);
     copy(dir, path.join(outAbs, 'styles', style.id));
-    zips[style.id] = writeZip(dir, style.id);
+    const exportDir = path.join(outAbs, 'download', style.id);
+    fs.mkdirSync(exportDir, { recursive: true });
+    for (const [filename, content] of Object.entries(exportsMap)) {
+      fs.writeFileSync(path.join(exportDir, filename), content);
+    }
+    zips[style.id] = writeZip(dir, style.id, exportsMap);
 
     const j = style.json || {};
     data.push({
@@ -93,7 +103,7 @@ export async function build(root = 'styles', out = 'dist') {
     });
 
     const fonts = info.fonts.filter(f => validFonts.has(f));
-    const page = stylePage(style, { info, fonts, counts });
+    const page = stylePage(style, { info, fonts, counts, exports: exportsMap });
     fs.mkdirSync(path.join(outAbs, 'style', style.id), { recursive: true });
     fs.writeFileSync(path.join(outAbs, 'style', style.id, 'index.html'), page);
   });
