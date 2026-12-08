@@ -1,5 +1,5 @@
 import { resolveTheme, fonts, resolveToken, contrast, parseColor, formatColor } from '../lib/theme.mjs';
-import { showcaseHtml } from '../../site/showcase.js';
+import { legacyShowcaseHtml } from '../../site/showcase.js';
 
 export const SITE_NAME = 'Open Design';
 export const REPO_URL = 'https://github.com/MuhammedBesir/open-design';
@@ -196,7 +196,56 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')open(false);
 m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){if(window.innerWidth<960)open(false);});});
 })();</script>`;
 
-export function page({ title, extraHead = '', body, scripts = [], root = '', active = '', counts = {}, bodyClass = '' }) {
+const ICON_SEARCH = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
+const ICON_STAR = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>';
+
+function galleryHeaderHtml(root, active) {
+  const navRoot = root || './';
+  const links = [
+    ['Gallery', `${navRoot}`, 'home'],
+    ['Compare', `${navRoot}compare/`, 'compare'],
+    ['CLI & MCP', `${REPO_URL}/tree/main/skill`, null],
+    ['Submit a style', `${REPO_URL}/blob/main/CONTRIBUTING.md`, null],
+  ];
+  return `<header class="g-header">
+<a class="g-brand" href="${navRoot}" aria-label="${SITE_NAME} home"><span class="g-brand-dot" aria-hidden="true"></span>open design</a>
+<nav class="g-nav" aria-label="Main">${links.map(([label, href, key]) =>
+    `<a href="${escapeHtml(href)}"${key && active === key ? ' class="on"' : ''}${key ? '' : ' rel="noopener noreferrer"'}>${label}</a>`).join('')
+  }</nav>
+<a class="g-gh" href="${REPO_URL}" rel="noopener noreferrer">${ICON_STAR}<span>Star on GitHub</span></a>
+</header>`;
+}
+
+function galleryFooterHtml() {
+  return `<footer class="g-footer"><div class="g-footer-in">
+<span>open design — a free, open-source gallery of DESIGN.md styles.</span>
+<span>Inspired by <a href="https://github.com/VoltAgent/awesome-design-md" rel="noopener noreferrer">awesome-design-md</a> · <a href="https://github.com/google-labs-code/design.md" rel="noopener noreferrer">Google DESIGN.md</a></span>
+</div></footer>`;
+}
+
+export function page({ title, extraHead = '', body, scripts = [], root = '', active = '', counts = {}, bodyClass = '', chrome = 'sidebar' }) {
+  if (chrome === 'gallery') {
+    return `<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>${title === SITE_NAME ? SITE_NAME : `${escapeHtml(title)} — ${SITE_NAME}`}</title>
+<link rel="icon" href="${root}favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="${root}favicon.ico" sizes="32x32">
+${SITE_FONT_LINK}
+<link rel="stylesheet" href="${root}site.css">
+<link rel="stylesheet" href="${root}showcase.css">
+${extraHead}</head><body class="g-body">
+<div class="g-shell">
+${galleryHeaderHtml(root, active)}
+<main class="g-main">${body}</main>
+${galleryFooterHtml()}
+</div>
+${scripts.map(s => {
+    if (typeof s === 'string') return `<script src="${root}${s}"></script>`;
+    const type = s.type === 'module' ? ' type="module"' : '';
+    return `<script${type} src="${root}${s.src}"></script>`;
+  }).join('\n')}
+</body></html>\n`;
+  }
   const cls = bodyClass ? ` class="${escapeHtml(bodyClass)}"` : '';
   return `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -224,4 +273,5 @@ ${scripts.map(s => {
 </body></html>\n`;
 }
 
-export { showcaseHtml };
+// The style detail page still renders the original phone/desktop mockups.
+export { legacyShowcaseHtml as showcaseHtml };
