@@ -261,7 +261,117 @@ function editorial(profile, name, category) {
 </div>`;
 }
 
+
+// ---------------------------------------------------------------- v3 card
+// One mini landing page per style. The right side shows a widget that fits
+// the style's category ("kind"), drawn only from the style's own tokens.
+
+export const KINDS = ['pay', 'media', 'term', 'board', 'stay', 'spec', 'menu', 'blocks'];
+
+const CATEGORY_KIND = {
+  'AI': 'term',
+  'Developer tools': 'term',
+  'Fintech': 'pay',
+  'Crypto': 'pay',
+  'E-commerce': 'stay',
+  'Automotive': 'spec',
+  'Media': 'media',
+  'Productivity': 'board',
+  'Design': 'blocks',
+  'Travel': 'stay',
+  'Food': 'menu',
+  'Health': 'spec',
+  'Education': 'board',
+  'Social': 'media',
+  'Gaming': 'media',
+  'Other': 'board',
+};
+
+export function kindFor(category) {
+  return CATEGORY_KIND[category] || 'board';
+}
+
+const STAY_ITEMS = {
+  'E-commerce': [['Linen shirt', '$48'], ['Canvas tote', '$32']],
+  default: [['Lisbon', '€92 night'], ['Kyoto', '€140 night']],
+};
+
+const SPEC_ITEMS = {
+  'Health': [['87', 'sleep score'], ['92%', 'recovery'], ['11k', 'steps']],
+  default: [['520', 'km range'], ['3.1s', '0–100'], ['250', 'km/h']],
+};
+
+const MEDIA_ITEMS = {
+  'Gaming': ['Ranked match', 'Squad of 4 · live'],
+  'Social': ['Weekend circle', '24 new posts'],
+  default: ['Night Drive', 'Mixed for you'],
+};
+
+const TERM_LINES = {
+  'AI': ['run agent --task triage', 'reading 214 tickets…', 'labelled 198', 'p95 240ms'],
+  default: ['npx deploy --edge', 'building 214 modules…', 'live in 38 regions', 'p95 14ms'],
+};
+
+const BOARD_COLS = {
+  'Education': ['Lessons', 'Practice', 'Done'],
+  default: ['Todo', 'Doing', 'Done'],
+};
+
+function widget(kind, category) {
+  switch (kind) {
+    case 'pay': {
+      const bars = [40, 65, 50, 80, 58, 92, 74].map((h, i) => `<i style="height:${h}%"${i === 5 ? ' class="on"' : ''}></i>`).join('');
+      return `<div class="odc-paycard"><span>Business account</span><b>•••• 4242</b></div>
+<div class="odc-bars">${bars}</div>`;
+    }
+    case 'media': {
+      const [title, sub] = MEDIA_ITEMS[category] || MEDIA_ITEMS.default;
+      return `<div class="odc-track"><span class="odc-art"></span><div><b>${esc(title)}</b><span>${esc(sub)}</span></div></div>
+<div class="odc-progress"><span>1:24</span><span class="odc-pbar"><i></i></span><span>3:51</span></div>`;
+    }
+    case 'term': {
+      const [a, b, c, d] = TERM_LINES[category] || TERM_LINES.default;
+      return `<div class="odc-term"><div><i>$</i> ${esc(a)}</div><div class="odc-dim">${esc(b)}</div><div><i>✓</i> ${esc(c)}</div><div><i>✓</i> ${esc(d)}</div></div>`;
+    }
+    case 'stay': {
+      const items = STAY_ITEMS[category] || STAY_ITEMS.default;
+      return `<div class="odc-stays">${items.map(([t, p], i) =>
+        `<div><span class="odc-photo odc-c${i === 0 ? 1 : 2}"></span><b>${esc(t)}</b><span>${esc(p)}</span></div>`).join('')}</div>`;
+    }
+    case 'spec': {
+      const items = SPEC_ITEMS[category] || SPEC_ITEMS.default;
+      return `<div class="odc-stage"><span></span></div>
+<div class="odc-stats">${items.map(([v, l]) => `<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}</div>`;
+    }
+    case 'menu':
+      return [['Soup', 'Lentil', 4], ['Main', 'Meatballs', 5], ['Dessert', 'Rice pudding', 6]].map(([k, n, c]) =>
+        `<div class="odc-dish"><span class="odc-dot odc-p${c}"></span><div><span>${k}</span><b>${n}</b></div></div>`).join('');
+    case 'blocks':
+      return `<div class="odc-blocks">${[['01', 'Grid', 1], ['02', 'Type', 0], ['03', 'Color', 5], ['04', 'Motion', 3]].map(([n, t, c]) =>
+        `<div class="odc-block odc-p${c}"><span>[${n}]</span><b>${t}</b></div>`).join('')}</div>`;
+    default: {
+      const cols = BOARD_COLS[category] || BOARD_COLS.default;
+      return `<div class="odc-board">${cols.map((t, i) =>
+        `<div><span>${esc(t)}</span><i></i><i class="odc-flag odc-p${[1, 4, 5][i]}"></i></div>`).join('')}</div>`;
+    }
+  }
+}
+
+function card(profile, name, category) {
+  const copy = copyFor(category);
+  const kind = kindFor(category);
+  return `<div class="odc" data-kind="${kind}" style="${profileVars(profile)}">
+<div class="odc-nav"><b class="odc-word">${esc(name)}</b><span class="odc-links">${NAV_LINKS.map(l => `<span>${l}</span>`).join('')}</span><span class="odc-btn odc-sm">${esc(copy.cta)}</span></div>
+<div class="odc-body">
+<div class="odc-copy"><div class="odc-h">${esc(copy.headline)}</div><div class="odc-sub">${esc(copy.sub)}</div>
+<div class="odc-btns"><span class="odc-btn">${esc(copy.cta)}</span><span class="odc-btn odc-ghost">Learn more</span></div></div>
+<div class="odc-side">${widget(kind, category)}</div>
+</div>
+</div>`;
+}
+
 const TEMPLATES = {
+  card,
   landing,
   dashboard,
   mobile,
@@ -271,7 +381,7 @@ const TEMPLATES = {
 export const TEMPLATE_NAMES = Object.keys(TEMPLATES);
 
 export function showcaseHtml(profile, options = {}) {
-  const template = TEMPLATES[options.template] ? options.template : 'landing';
+  const template = TEMPLATES[options.template] ? options.template : 'card';
   const name = options.name || 'Style';
   const category = options.category || 'Other';
   return `<div class="odt-host odt-wrap" data-template="${template}">${TEMPLATES[template](profile || {}, name, category)}</div>`;

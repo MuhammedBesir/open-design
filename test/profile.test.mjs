@@ -138,3 +138,15 @@ test('styleProfile salvages colors from prose when YAML tokens are missing', () 
   assert.equal(p.colors.primary, '#1ed760');
   assert.ok(p.palette.includes('#1ed760'));
 });
+
+test('profile: see-through secondary button keeps readable text', () => {
+  const p = styleProfile({
+    id: 'x',
+    json: {},
+    tokens: {
+      colors: { primary: '#123456', background: '#ffffff', 'on-surface': '#111111', muted: '#666666' },
+      components: { 'button-secondary': { backgroundColor: 'transparent', textColor: '#ffffff' } },
+    },
+  });
+  assert.notEqual(p.button.secondary.ink.toLowerCase(), '#ffffff');
+});

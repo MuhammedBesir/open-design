@@ -5,7 +5,7 @@ const MAX = 6;
 
 let styles = [];
 const selected = new Set();
-let template = 'landing';
+let template = 'card';
 const loadedFonts = {};
 
 const listEl = document.getElementById('list');
@@ -34,7 +34,7 @@ function updateUrl() {
   const s = [...selected].join(',');
   const params = new URLSearchParams();
   if (s) params.set('s', s);
-  if (template !== 'landing') params.set('t', template);
+  if (template !== 'card') params.set('t', template);
   const qs = params.toString();
   history.replaceState(null, '', qs ? '?' + qs : location.pathname);
 }

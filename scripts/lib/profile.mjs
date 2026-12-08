@@ -436,6 +436,11 @@ export function styleProfile(style) {
     bg: 'transparent', ink: theme.ink, radius: asPx(theme.br) ?? radii.md, padding: '8px 16px',
     weight: 600, uppercase: false, border: `1px solid ${theme.line}`, shadow: 'none',
   });
+  // A see-through button shows the page behind it, so its text must read on the page.
+  if (/^(transparent|none|rgba\([^)]*,\s*0\))$/i.test(String(secondary.bg).trim())
+    && (contrast(secondary.ink, theme.bg) ?? 21) < 3) {
+    secondary.ink = theme.ink;
+  }
 
   const cardFallback = {
     bg: theme.card, ink: theme.ink, radius: asPx(theme.r) ?? radii.lg,

@@ -2,11 +2,12 @@ import { page } from './common.mjs';
 
 export function comparePage(options = {}) {
   const body = `<section class="g-hero g-hero-cmp">
-<p class="g-pill">Side by side</p>
+<p class="g-eyebrow">Side by side</p>
 <h1 class="g-h1-sm">Compare styles</h1>
 <p class="g-sub">Pick up to 6 styles and render the same preview template for each.</p>
 <div class="cmp-tabs" id="tpl-tabs" role="group" aria-label="Preview template">
-<button type="button" data-tpl="landing" class="on">Landing</button>
+<button type="button" data-tpl="card" class="on">Overview</button>
+<button type="button" data-tpl="landing">Landing</button>
 <button type="button" data-tpl="dashboard">Dashboard</button>
 <button type="button" data-tpl="mobile">Mobile</button>
 <button type="button" data-tpl="editorial">Editorial</button>

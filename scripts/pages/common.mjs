@@ -198,28 +198,44 @@ m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(
 
 const ICON_STAR_FILL = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>';
 
+const GALLERY_FONT_LINK = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">';
+
 function galleryHeaderHtml(root, active) {
   const navRoot = root || './';
   const links = [
-    ['Gallery', `${navRoot}`, 'home'],
+    ['Styles', `${navRoot}#styles`, 'home'],
     ['Compare', `${navRoot}compare/`, 'compare'],
-    ['CLI & MCP', `${REPO_URL}/tree/main/skill`, null],
-    ['Submit a style', `${REPO_URL}/blob/main/CONTRIBUTING.md`, null],
+    ['CLI & MCP', `${REPO_URL}/tree/main/cli`, null],
+    ['Contribute', `${REPO_URL}/blob/main/CONTRIBUTING.md`, null],
   ];
   return `<header class="g-header">
 <a class="g-brand" href="${navRoot}" aria-label="${SITE_NAME} home"><span class="g-brand-dot" aria-hidden="true"></span>open design</a>
 <nav class="g-nav" aria-label="Main">${links.map(([label, href, key]) =>
-    `<a href="${escapeHtml(href)}"${key && active === key ? ' class="on"' : ''}${key ? '' : ' rel="noopener noreferrer"'}>${label}</a>`).join('')
+    `<a href="${escapeHtml(href)}"${key && active === key ? ' aria-current="page"' : ''}${key ? '' : ' rel="noopener noreferrer"'}>${label}</a>`).join('')
   }</nav>
-<a class="g-gh" href="${REPO_URL}" rel="noopener noreferrer">${ICON_STAR_FILL}<span>Star on GitHub</span></a>
+<div class="g-head-actions"><a class="g-btn g-btn-sm" href="${REPO_URL}" rel="noopener noreferrer">GitHub</a><a class="g-btn g-btn-sm g-btn-light" href="${navRoot}#styles">Browse styles</a></div>
 </header>`;
 }
 
-function galleryFooterHtml() {
-  return `<footer class="g-footer"><div class="g-footer-in">
-<span>open design — a free, open-source gallery of DESIGN.md styles.</span>
-<span>Inspired by <a href="https://github.com/VoltAgent/awesome-design-md" rel="noopener noreferrer">awesome-design-md</a> · <a href="https://github.com/google-labs-code/design.md" rel="noopener noreferrer">Google DESIGN.md</a></span>
-</div></footer>`;
+function galleryFooterHtml(root) {
+  const navRoot = root || './';
+  const col = (label, links) => `<nav class="g-fcol" aria-label="${label}"><span>${label}</span>${links.map(([text, href, ext]) =>
+    `<a href="${escapeHtml(href)}"${ext ? ' rel="noopener noreferrer"' : ''}>${text}</a>`).join('')}</nav>`;
+  const submit = `${REPO_URL}/issues/new?template=new-style.yml`;
+  return `<footer class="g-footer">
+<div class="g-fcta">
+<div><h2>Bring your own <em>style</em>.</h2><p>Send a pull request or fill a short form. We check the tokens, draw the previews and add it to the gallery.</p></div>
+<div class="g-ctas"><a class="g-btn g-btn-light" href="${escapeHtml(submit)}" rel="noopener noreferrer">Submit a style</a><a class="g-btn" href="${REPO_URL}" rel="noopener noreferrer">Star on GitHub</a></div>
+</div>
+<div class="g-fcols">
+<div class="g-fbrand"><a class="g-brand" href="${navRoot}"><span class="g-brand-dot" aria-hidden="true"></span>open design</a><p>A free, open collection of DESIGN.md styles for Claude, Cursor and any coding agent.</p></div>
+${col('Product', [['Styles', `${navRoot}#styles`], ['Compare', `${navRoot}compare/`], ['CLI &amp; MCP', `${REPO_URL}/tree/main/cli`, 1], ['Claude skill', `${REPO_URL}/tree/main/skill/open-design`, 1]])}
+${col('Resources', [['DESIGN.md format', 'https://github.com/google-labs-code/design.md', 1], ['Contributing', `${REPO_URL}/blob/main/CONTRIBUTING.md`, 1], ['Roadmap', `${REPO_URL}/blob/main/docs/roadmap.md`, 1]])}
+${col('Community', [['GitHub', REPO_URL, 1], ['Submit a style', submit, 1], ['Issues', `${REPO_URL}/issues`, 1]])}
+</div>
+<div class="g-wordmark" aria-hidden="true">open design</div>
+<div class="g-fbottom"><span>MIT licensed · Built on <a href="https://github.com/VoltAgent/awesome-design-md" rel="noopener noreferrer">awesome-design-md</a>, <a href="https://github.com/google-labs-code/design.md" rel="noopener noreferrer">Google DESIGN.md</a> and <a href="https://github.com/dembrandt/dembrandt" rel="noopener noreferrer">dembrandt</a></span><span>Inspired styles are not affiliated with their brands.</span></div>
+</footer>`;
 }
 
 export function page({ title, extraHead = '', body, scripts = [], root = '', active = '', counts = {}, bodyClass = '', chrome = 'sidebar' }) {
@@ -229,14 +245,14 @@ export function page({ title, extraHead = '', body, scripts = [], root = '', act
 <title>${title === SITE_NAME ? SITE_NAME : `${escapeHtml(title)} — ${SITE_NAME}`}</title>
 <link rel="icon" href="${root}favicon.svg" type="image/svg+xml">
 <link rel="alternate icon" href="${root}favicon.ico" sizes="32x32">
-${SITE_FONT_LINK}
+${GALLERY_FONT_LINK}
 <link rel="stylesheet" href="${root}site.css">
 <link rel="stylesheet" href="${root}showcase.css">
 ${extraHead}</head><body class="g-body">
 <div class="g-shell">
 ${galleryHeaderHtml(root, active)}
 <main class="g-main">${body}</main>
-${galleryFooterHtml()}
+${galleryFooterHtml(root)}
 </div>
 ${scripts.map(s => {
     if (typeof s === 'string') return `<script src="${root}${s}"></script>`;

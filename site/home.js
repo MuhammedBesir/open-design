@@ -42,7 +42,9 @@
 
   function syncControls() {
     chips.forEach(function (el) {
-      el.classList.toggle('on', (el.dataset.cat || '') === cat);
+      var on = (el.dataset.cat || '') === cat;
+      el.classList.toggle('on', on);
+      el.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     hues.forEach(function (el) {
       el.classList.toggle('on', el.dataset.hue === hue);
@@ -84,7 +86,7 @@
       if (ok) visible++;
     });
     if (empty) empty.hidden = visible !== 0;
-    if (count) count.textContent = visible + ' / ' + cards.length + ' styles';
+    if (count) count.textContent = visible === cards.length ? String(cards.length) : visible + ' / ' + cards.length;
     orderCards();
     updateUrl();
   }
@@ -198,6 +200,34 @@
   sort = ['featured', 'az', 'za'].indexOf(initialSort) !== -1 ? initialSort : 'featured';
   syncControls();
   update();
+
+  // Live preview tabs.
+  var stabs = Array.prototype.slice.call(document.querySelectorAll('.g-stab'));
+  function selectTab(index, focus) {
+    stabs.forEach(function (tab, i) {
+      var on = i === index;
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      tab.tabIndex = on ? 0 : -1;
+      var panel = document.getElementById(tab.getAttribute('aria-controls'));
+      if (panel) panel.hidden = !on;
+      if (on) {
+        (tab.dataset.fonts || '').split('|').forEach(ensureFont);
+        if (focus) tab.focus();
+      }
+    });
+  }
+  stabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { selectTab(i, false); });
+    tab.addEventListener('keydown', function (e) {
+      var next = null;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') next = (i + 1) % stabs.length;
+      else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') next = (i - 1 + stabs.length) % stabs.length;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = stabs.length - 1;
+      if (next !== null) { e.preventDefault(); selectTab(next, true); }
+    });
+  });
+  if (stabs.length) selectTab(0, false);
 
   if (copySetup) {
     copySetup.addEventListener('click', function () {
