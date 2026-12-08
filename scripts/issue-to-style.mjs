@@ -66,7 +66,8 @@ function stripCodeFence(text) {
 // Turns a parsed issue form into a validated submission object.
 export function parseSubmission(body) {
   const fields = parseIssueForm(body);
-  const name = (fields.name || '').trim();
+  // Single line, no control characters, so it is safe in workflow outputs.
+  const name = (fields.name || '').split('\n')[0].replace(/[\u0000-\u001f\u007f]/g, '').replace(/\s+/g, ' ').trim().slice(0, 60);
   if (!name) throw new Error('The "Style name" field is required.');
 
   const kind = detectKind(fields.kind);

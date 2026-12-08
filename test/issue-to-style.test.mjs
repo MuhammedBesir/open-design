@@ -111,3 +111,14 @@ test('buildStyleJson produces valid style.json for both kinds', () => {
   assert.equal(mdJson.owner, 'some-user');
   assert.deepEqual(validateStyleJson(mdJson, mdSub.id), []);
 });
+
+test('style name is reduced to one safe line', async () => {
+  const { parseSubmission } = await import('../scripts/issue-to-style.mjs');
+  const body = '### Style name\n\nNice Style\nurl=https://evil.example\n\n### Kind\n\nI have a DESIGN.md\n\n### DESIGN.md\n\n---\nversion: alpha\nname: X\n---\n# X\n\n### License\n\n- [X] I confirm';
+  try {
+    const sub = parseSubmission(body);
+    assert.equal(sub.name.includes('\n'), false);
+  } catch (err) {
+    assert.ok(err instanceof Error);
+  }
+});

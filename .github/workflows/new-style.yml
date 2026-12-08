@@ -12,11 +12,12 @@ permissions:
 jobs:
   submit-style:
     # Only run for the new-style form, and only when a maintainer trusts the author
-    # (OWNER/MEMBER/COLLABORATOR) or has labeled the issue "approved".
+    # (OWNER/MEMBER/COLLABORATOR) or has just added the "approved" label.
+    # Edits by outside authors never re-run it on their own.
     if: >-
       contains(github.event.issue.labels.*.name, 'new-style') &&
       (contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association) ||
-       contains(github.event.issue.labels.*.name, 'approved'))
+       (github.event.action == 'labeled' && github.event.label.name == 'approved'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
