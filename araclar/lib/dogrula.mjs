@@ -25,6 +25,18 @@ function kaynakDogrula(hatalar, kaynak, tur) {
   }
   if (!metinMi(kaynak.ad)) hatalar.push('kaynak.ad alanı zorunludur.');
   if (kaynak.url !== undefined && typeof kaynak.url !== 'string') hatalar.push('kaynak.url metin olmalıdır.');
+  else if (kaynak.url !== undefined && !guvenliUrl(kaynak.url)) hatalar.push('kaynak.url http:// ya da https:// ile başlamalıdır.');
+}
+
+// Güvenlik: yalnızca http/https bağlantılarına izin verir (javascript: vb. engellenir).
+export function guvenliUrl(deger) {
+  if (typeof deger !== 'string') return null;
+  try {
+    const u = new URL(deger.trim());
+    return u.protocol === 'http:' || u.protocol === 'https:' ? u.href : null;
+  } catch {
+    return null;
+  }
 }
 
 function alintiDogrula(hatalar, alinti) {
@@ -36,6 +48,7 @@ function alintiDogrula(hatalar, alinti) {
   for (const alan of ['ad', 'url', 'lisans']) {
     if (!metinMi(alinti[alan])) hatalar.push(`alinti.${alan} alanı zorunludur.`);
   }
+  if (metinMi(alinti.url) && !guvenliUrl(alinti.url)) hatalar.push('alinti.url http:// ya da https:// ile başlamalıdır.');
 }
 
 function vitrinDogrula(hatalar, vitrin) {

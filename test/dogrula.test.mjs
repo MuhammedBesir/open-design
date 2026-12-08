@@ -30,3 +30,11 @@ test('zorunlu alanlar ve tür denetlenir', () => {
   assert.ok(stilJsonDogrula({}, 'ornek').length > 0);
   assert.ok(stilJsonDogrula({ ...gecerliOzgun, tur: 'kopya' }, 'ornek').some(h => h.includes('tur')));
 });
+
+test('javascript: bağlantıları reddedilir', async () => {
+  const { stilJsonDogrula: d, guvenliUrl } = await import('../araclar/lib/dogrula.mjs');
+  assert.equal(guvenliUrl('javascript:alert(1)'), null);
+  assert.equal(guvenliUrl('https://ornek.com/a'), 'https://ornek.com/a');
+  const h = d({ ad: 'X', tur: 'esinlenilmis', sahip: 'y', tarif: 'z', etiketler: [], lisans: 'MIT', kaynak: { ad: 'X', url: 'javascript:alert(1)' } }, 'x');
+  assert.ok(h.some(m => m.includes('kaynak.url')));
+});
