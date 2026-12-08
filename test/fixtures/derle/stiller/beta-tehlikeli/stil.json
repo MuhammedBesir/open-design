@@ -1,0 +1,9 @@
+{
+  "ad": "<b>&\"x\"</b>",
+  "tur": "ozgun",
+  "sahip": "Test <script>alert(1)</script>",
+  "tarif": "Tırnak \" ve <img src=x> içeren \"tarif\" > 160 karakter sınırını zorlayan çok uzun bir açıklama metni. Tekrar tekrar tekrar tekrar tekrar tekrar tekrar tekrar tekrar tekrar tekrar tekrar tekrar tekrar tekrar.",
+  "etiketler": ["koyu"],
+  "alinti": null,
+  "lisans": "MIT"
+}
