@@ -1,0 +1,23 @@
+{
+  "name": "Brutal Grid",
+  "type": "original",
+  "owner": "MuhammedBesir",
+  "description": "Neo-brutalist design system featuring 2px-3px ink borders, hard offset shadows, bold geometric sans typography, and high-contrast acid yellow blocks.",
+  "tags": [
+    "web",
+    "light",
+    "brutalist",
+    "high-contrast",
+    "yellow",
+    "bold"
+  ],
+  "source": {
+    "name": "Open Design"
+  },
+  "attribution": null,
+  "license": "MIT",
+  "manual": true,
+  "preview": {
+    "header": "primary"
+  }
+}

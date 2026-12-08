@@ -1,0 +1,23 @@
+{
+  "name": "Soft Pastel",
+  "type": "original",
+  "owner": "MuhammedBesir",
+  "description": "Friendly light consumer interface with a warm cream canvas, pastel surface washes, generous pill rounding, and rounded humanist typography.",
+  "tags": [
+    "web",
+    "light",
+    "pastel",
+    "consumer",
+    "playful",
+    "rounded"
+  ],
+  "source": {
+    "name": "Open Design"
+  },
+  "attribution": null,
+  "license": "MIT",
+  "manual": true,
+  "preview": {
+    "header": "background"
+  }
+}
