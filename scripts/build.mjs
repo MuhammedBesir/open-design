@@ -4,6 +4,8 @@ import { fileURLToPath } from 'node:url';
 import { zipSync } from 'fflate';
 import { readStyles } from './lib/read-style.mjs';
 import { styleInfo } from './pages/common.mjs';
+import { styleProfile } from './lib/profile.mjs';
+import { category, hue } from './lib/classify.mjs';
 import { homePage } from './pages/home.mjs';
 import { stylePage } from './pages/style.mjs';
 import { comparePage } from './pages/compare.mjs';
@@ -82,6 +84,10 @@ export async function build(root = 'styles', out = 'dist') {
     zips[style.id] = writeZip(dir, style.id);
 
     const j = style.json || {};
+    const profile = styleProfile(style);
+    const cat = category(style.id, j);
+    const cardFonts = [...new Set([profile.type?.displayFamily, profile.type?.family]
+      .filter(f => f && validFonts.has(f)))];
     data.push({
       id: style.id,
       name: j.name || style.id,
@@ -90,6 +96,11 @@ export async function build(root = 'styles', out = 'dist') {
       description: j.description || '',
       tags: Array.isArray(j.tags) ? j.tags.filter(t => typeof t === 'string') : [],
       theme: info.theme,
+      category: cat,
+      hue: hue(profile.colors?.primary || ''),
+      mode: profile.mode || 'light',
+      profile,
+      fonts: cardFonts,
     });
 
     const fonts = info.fonts.filter(f => validFonts.has(f));
@@ -103,7 +114,7 @@ export async function build(root = 'styles', out = 'dist') {
     fs.writeFileSync(path.join(outAbs, 'download', `${id}.zip`), zip);
   }
 
-  fs.writeFileSync(path.join(outAbs, 'index.html'), homePage(styles));
+  fs.writeFileSync(path.join(outAbs, 'index.html'), homePage(styles, { validFonts }));
   fs.mkdirSync(path.join(outAbs, 'compare'), { recursive: true });
   fs.writeFileSync(path.join(outAbs, 'compare', 'index.html'), comparePage({ counts }));
   fs.writeFileSync(path.join(outAbs, 'data.json'), JSON.stringify(data));

@@ -42,6 +42,7 @@ styles/<id>/
   "owner": "your-username",
   "description": "Short one-sentence description.",
   "tags": ["mobile", "dark"],
+  "category": "Productivity",
   "source": { "name": "My App", "url": "https://github.com/..." },
   "attribution": null,
   "license": "MIT"
@@ -51,6 +52,7 @@ styles/<id>/
 ## Rules
 
 - **Inspired styles:** If `type` is `"inspired"`, `source` is required (the name and URL of the site it was extracted from). The style's page displays a note stating it has no official affiliation.
+- **Category (optional):** `category` may be one of `AI`, `Developer tools`, `Fintech`, `Crypto`, `E-commerce`, `Automotive`, `Media`, `Productivity`, `Design`, `Travel`, `Food`, `Health`, `Education`, `Social`, `Gaming`, `Other`. When omitted, the gallery assigns one automatically from the style id and description.
 - **No logos or brand assets:** Logos, brand imagery, and font files must not be added to the repository. You may reference font family names in `DESIGN.md`.
 - **Takedown requests are honored:** If a brand requests removal, the corresponding style will be removed.
 - **Size limits:** Max 2 MB per file, max 5 MB total per style folder.

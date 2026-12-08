@@ -1144,3 +1144,136 @@ body.view-mobile .preview-phone { display: flex; }
   .command-box { flex-direction: column; align-items: stretch; }
   .command-box .btn { width: 100%; }
 }
+
+/* ============================================================
+   Gallery chrome + home grid (approved redesign)
+   ============================================================ */
+
+.g-body{margin:0;background:#0b0b0c;color:#f4f4f5;
+ font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif}
+.g-shell{min-height:100vh;display:flex;flex-direction:column}
+.g-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.g-header{display:flex;align-items:center;justify-content:space-between;gap:16px;
+ padding:14px 24px;border-bottom:1px solid #1f1f23;flex-wrap:wrap}
+.g-brand{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;
+ font-size:19px;font-weight:700;color:#f4f4f5;text-decoration:none}
+.g-brand-dot{width:10px;height:10px;border-radius:3px;background:#f2542d;flex:none}
+.g-nav{display:flex;gap:6px;flex-wrap:wrap}
+.g-nav a{padding:8px 14px;border-radius:8px;font-size:14px;font-weight:500;
+ color:#a1a1aa;text-decoration:none;white-space:nowrap}
+.g-nav a:hover{color:#f4f4f5}
+.g-nav a.on{background:#18181b;color:#f4f4f5}
+.g-gh{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;
+ background:#f4f4f5;color:#0b0b0c;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
+.g-gh:hover{background:#f2542d;color:#fff}
+
+.g-hero{padding:64px 24px 38px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px}
+.g-pill{margin:0;padding:6px 12px;border:1px solid #27272a;border-radius:999px;
+ font-size:13px;color:#a1a1aa}
+.g-hero h1{margin:0;max-width:980px;font-family:'Space Grotesk',sans-serif;
+ font-size:clamp(34px,5.2vw,64px);line-height:1.02;letter-spacing:-0.03em;
+ font-weight:700;text-transform:uppercase}
+.g-accent{color:#f2542d}
+.g-sub{margin:0;max-width:620px;font-size:17px;line-height:1.55;color:#a1a1aa}
+.g-search{width:100%;max-width:680px;display:flex;align-items:center;gap:12px;
+ padding:14px 16px;background:#141416;border:1px solid #27272a;border-radius:14px;text-align:left}
+.g-search:focus-within{border-color:#f2542d}
+.g-search svg{flex:none}
+.g-search input{flex:1;min-width:0;background:transparent;border:0;outline:none;
+ color:#f4f4f5;font:16px 'Plus Jakarta Sans',sans-serif}
+.g-search input::placeholder{color:#71717a}
+.g-kbd{flex:none;padding:2px 8px;border:1px solid #3f3f46;border-radius:6px;
+ font:12px 'JetBrains Mono',monospace;color:#a1a1aa}
+
+.g-filters{position:sticky;top:0;z-index:30;background:rgba(11,11,12,.92);
+ backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+ border-top:1px solid #1f1f23;border-bottom:1px solid #1f1f23;
+ padding:14px 24px;display:flex;flex-direction:column;gap:12px}
+.g-chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.g-chips::-webkit-scrollbar{display:none}
+.g-chip{flex:none;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;
+ font:500 14px 'Plus Jakarta Sans',sans-serif;cursor:pointer;border:1px solid #27272a;
+ background:#141416;color:#d4d4d8}
+.g-chip .n{font-size:12px;opacity:.7}
+.g-chip:hover{border-color:#3f3f46}
+.g-chip.on{background:#f2542d;border-color:#f2542d;color:#0b0b0c}
+.g-chip.on .n{opacity:.75}
+.g-filter-row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.g-hues{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.g-hues .lbl{font-size:13px;color:#a1a1aa;margin-right:2px}
+.g-hue{width:24px;height:24px;border-radius:999px;border:2px solid #0b0b0c;
+ outline:1px solid #3f3f46;cursor:pointer;padding:0;flex:none}
+.g-hue.on{outline:2px solid #f2542d;outline-offset:2px}
+.g-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.g-mode{display:flex;padding:3px;background:#141416;border:1px solid #27272a;border-radius:10px}
+.g-mode button{padding:6px 12px;border:0;border-radius:7px;background:transparent;
+ color:#a1a1aa;font:500 13px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.g-mode button.on{background:#27272a;color:#f4f4f5}
+.g-sort{display:flex;align-items:center;gap:8px;font-size:13px;color:#a1a1aa}
+.g-sort select{padding:7px 10px;background:#141416;color:#f4f4f5;
+ border:1px solid #27272a;border-radius:8px;font:13px 'Plus Jakarta Sans',sans-serif}
+
+.g-wrap{width:100%;max-width:1392px;margin:0 auto;padding:26px 24px 40px;box-sizing:border-box}
+.g-count{margin:0 0 14px;font-size:13px;color:#71717a}
+.g-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:24px}
+.g-card{display:flex;flex-direction:column;background:#141416;border:1px solid #222226;
+ border-radius:18px;overflow:hidden;color:#f4f4f5;text-decoration:none;
+ transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.g-card:hover{transform:translateY(-3px);border-color:#3a3a40;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.g-thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0b0b0c}
+.g-thumb>.odt-host{position:absolute;inset:0}
+.g-cta{position:absolute;right:10px;bottom:10px;padding:6px 12px;border-radius:999px;
+ background:rgba(11,11,12,.88);border:1px solid #3a3a40;color:#f4f4f5;
+ font-size:12px;font-weight:600;opacity:0;transform:translateY(5px);
+ transition:opacity .18s ease,transform .18s ease;pointer-events:none}
+.g-card:hover .g-cta{opacity:1;transform:none}
+.g-meta{padding:14px 16px;display:flex;flex-direction:column;gap:10px;border-top:1px solid #222226}
+.g-meta-top{display:flex;align-items:center;gap:8px;min-width:0}
+.g-name{font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g-badge{flex:none;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;
+ background:#27272a;color:#d4d4d8}
+.g-badge.original{background:#f2542d;color:#0b0b0c}
+.g-cat{margin-left:auto;font-size:12px;color:#a1a1aa;flex:none}
+.g-palette{display:flex;height:10px;border-radius:999px;overflow:hidden;border:1px solid #2a2a2e}
+.g-palette i{flex:1;min-width:0}
+.g-empty{padding:64px 20px;text-align:center;color:#a1a1aa;
+ display:flex;flex-direction:column;gap:14px;align-items:center}
+.g-empty p{margin:0;font-size:15px}
+.g-clear{padding:9px 18px;border-radius:999px;border:1px solid #f2542d;background:transparent;
+ color:#f2542d;font:600 14px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.g-clear:hover{background:#f2542d;color:#0b0b0c}
+
+.g-setup{padding:0 24px 56px}
+.g-setup-card{max-width:1344px;margin:0 auto;display:flex;gap:28px;justify-content:space-between;
+ align-items:flex-start;flex-wrap:wrap;background:#141416;border:1px solid #222226;border-radius:18px;
+ padding:28px 30px}
+.g-setup-label{font-size:12px;font-weight:700;letter-spacing:.08em;color:#f2542d}
+.g-setup-card h2{margin:8px 0 6px;font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700}
+.g-setup-card p{margin:0;color:#a1a1aa;font-size:14px;max-width:520px}
+.g-setup-right{display:flex;flex-direction:column;gap:12px;min-width:min(100%,420px)}
+.g-command{display:flex;align-items:center;gap:10px;background:#0b0b0c;border:1px solid #27272a;
+ border-radius:12px;padding:10px 12px}
+.g-command code{flex:1;min-width:0;font:12.5px 'JetBrains Mono',monospace;color:#d4d4d8;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g-copy{flex:none;padding:7px 14px;border-radius:8px;border:1px solid #3f3f46;background:#18181b;
+ color:#f4f4f5;font:600 13px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.g-examples{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:#71717a}
+.g-examples code{padding:5px 10px;border-radius:8px;background:#18181b;border:1px solid #27272a;
+ font:12px 'JetBrains Mono',monospace;color:#a1a1aa}
+
+.g-footer{margin-top:auto;border-top:1px solid #1f1f23;padding:28px 24px}
+.g-footer-in{max-width:1392px;margin:0 auto;display:flex;justify-content:space-between;
+ gap:8px 24px;flex-wrap:wrap;font-size:13px;color:#71717a}
+.g-footer a{color:#a1a1aa}
+.g-footer a:hover{color:#f2542d}
+
+@media (max-width:720px){
+ .g-header{padding:12px 16px}
+ .g-hero{padding:40px 16px 28px}
+ .g-filters{padding:12px 16px}
+ .g-wrap{padding:20px 16px 32px}
+ .g-setup{padding:0 16px 40px}
+ .g-grid{gap:16px}
+ .g-footer{padding:24px 16px}
+}

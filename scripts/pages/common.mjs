@@ -103,7 +103,7 @@ export function fontLink(fontList) {
   return `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?${query}&display=swap" rel="stylesheet">`;
 }
 
-const SITE_FONT_LINK = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">';
+const SITE_FONT_LINK = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">';
 
 const ICON_GRID = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>';
 const ICON_STAR = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.4 5.4 5.9.7-4.4 4 1.2 5.9L12 16l-5.1 3 1.2-5.9-4.4-4 5.9-.7Z"/></svg>';
@@ -196,8 +196,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')open(false);
 m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){if(window.innerWidth<960)open(false);});});
 })();</script>`;
 
-const ICON_SEARCH = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
-const ICON_STAR = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>';
+const ICON_STAR_FILL = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>';
 
 function galleryHeaderHtml(root, active) {
   const navRoot = root || './';
@@ -212,7 +211,7 @@ function galleryHeaderHtml(root, active) {
 <nav class="g-nav" aria-label="Main">${links.map(([label, href, key]) =>
     `<a href="${escapeHtml(href)}"${key && active === key ? ' class="on"' : ''}${key ? '' : ' rel="noopener noreferrer"'}>${label}</a>`).join('')
   }</nav>
-<a class="g-gh" href="${REPO_URL}" rel="noopener noreferrer">${ICON_STAR}<span>Star on GitHub</span></a>
+<a class="g-gh" href="${REPO_URL}" rel="noopener noreferrer">${ICON_STAR_FILL}<span>Star on GitHub</span></a>
 </header>`;
 }
 
