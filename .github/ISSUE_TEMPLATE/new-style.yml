@@ -1,0 +1,62 @@
+name: Submit a new style
+description: Add a design style to the collection without writing code.
+title: "New style: "
+labels: ["new-style"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for contributing! Fill in the form below and a maintainer will review it.
+        A pull request is opened automatically once the submission is approved.
+        Read the [contributing guide](https://github.com/MuhammedBesir/open-design/blob/main/CONTRIBUTING.md) for the rules.
+  - type: input
+    id: name
+    attributes:
+      label: Style name
+      description: The display name of the style, e.g. "Linear" or "My App".
+      placeholder: Linear
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      description: Where should the DESIGN.md come from?
+      options:
+        - Extract from a website URL
+        - I have a DESIGN.md
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Website URL
+      description: Required when extracting from a website. Must start with http:// or https://.
+      placeholder: https://example.com
+  - type: textarea
+    id: design-md
+    attributes:
+      label: DESIGN.md
+      description: Required when you already have a DESIGN.md. Paste the full file content (Google DESIGN.md format).
+      render: text
+      placeholder: |
+        version: alpha
+        name: My Style
+        ...
+    validations:
+      required: false
+  - type: textarea
+    id: description
+    attributes:
+      label: Short description
+      description: One sentence describing the style.
+      placeholder: A calm, minimal interface with generous whitespace.
+    validations:
+      required: true
+  - type: checkboxes
+    id: license
+    attributes:
+      label: License confirmation
+      options:
+        - label: I confirm this style does not include logos, brand assets, or font files, and I have the right to share it under the MIT license.
+          required: true

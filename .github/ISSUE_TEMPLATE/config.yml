@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Contributing guide
+    url: https://github.com/MuhammedBesir/open-design/blob/main/CONTRIBUTING.md
+    about: How to add a style to the collection, manually or with the submission form.

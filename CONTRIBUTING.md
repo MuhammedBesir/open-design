@@ -12,6 +12,12 @@ If you have the `open-design` skill installed in Claude Code, one sentence is en
 
 The skill generates `DESIGN.md` and `style.json`, runs the checks, and shows you a preview. Once you approve, it submits it for you.
 
+## Submit with a form (no code)
+
+Don't want to open a pull request by hand? Use the submission form: [Submit a new style](https://github.com/MuhammedBesir/open-design/issues/new?template=new-style.yml).
+
+Pick "Extract from a website URL" to have the style extracted automatically, or "I have a DESIGN.md" to paste your own file. Once a maintainer approves the issue, a pull request is opened for you automatically.
+
 ## Adding manually
 
 1. Create a new folder under `styles/`. Use lowercase letters and hyphens for the folder name (like `linear-app`).

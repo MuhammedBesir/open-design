@@ -1,0 +1,114 @@
+name: new-style
+
+on:
+  issues:
+    types: [opened, edited, labeled]
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  submit-style:
+    # Only run for the new-style form, and only when a maintainer trusts the author
+    # (OWNER/MEMBER/COLLABORATOR) or has labeled the issue "approved".
+    if: >-
+      contains(github.event.issue.labels.*.name, 'new-style') &&
+      (contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association) ||
+       contains(github.event.issue.labels.*.name, 'approved'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Parse submission
+        id: meta
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          node scripts/issue-to-style.mjs parse > /tmp/submission.json
+          {
+            echo "id=$(jq -r '.id' /tmp/submission.json)"
+            echo "name=$(jq -r '.name' /tmp/submission.json)"
+            echo "kind=$(jq -r '.kind' /tmp/submission.json)"
+            echo "url=$(jq -r '.url // ""' /tmp/submission.json)"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Extract DESIGN.md with dembrandt
+        if: steps.meta.outputs.kind == 'url'
+        env:
+          STYLE_URL: ${{ steps.meta.outputs.url }}
+        run: |
+          mkdir -p /tmp/extract && cd /tmp/extract
+          npx -y dembrandt "$STYLE_URL" --design-md --screenshot --dark-mode --mobile | tee /tmp/dembrandt.out
+          DESIGN_MD="$(find /tmp/extract -type f \( -iname 'DESIGN.md' -o -iname 'design.md' \) | head -n 1)"
+          if [ -z "$DESIGN_MD" ] && grep -q '^version:' /tmp/dembrandt.out; then
+            DESIGN_MD=/tmp/dembrandt.out
+          fi
+          if [ -z "$DESIGN_MD" ]; then
+            echo 'dembrandt did not produce a DESIGN.md file.'
+            exit 1
+          fi
+          cp "$DESIGN_MD" /tmp/extracted-DESIGN.md
+
+      - name: Write style files
+        id: build
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          DESIGN_MD_FILE: /tmp/extracted-DESIGN.md
+        run: |
+          STYLE_ID="$(node scripts/issue-to-style.mjs build)"
+          echo "id=$STYLE_ID" >> "$GITHUB_OUTPUT"
+
+      - name: Run checks
+        id: check
+        run: |
+          set -o pipefail
+          npm run check 2>&1 | tee /tmp/check.log
+
+      - name: Create pull request
+        id: cpr
+        uses: peter-evans/create-pull-request@v8.1.3
+        with:
+          branch: new-style-${{ steps.build.outputs.id }}
+          commit-message: "New style: ${{ steps.meta.outputs.name }}"
+          title: "New style: ${{ steps.meta.outputs.name }} (#${{ github.event.issue.number }})"
+          body: |
+            Submitted via the issue form in #${{ github.event.issue.number }}.
+
+            - Style: `${{ steps.build.outputs.id }}`
+            - Kind: `${{ steps.meta.outputs.kind }}`
+            ${{ steps.meta.outputs.url != '' && format('- Source: {0}', steps.meta.outputs.url) || '' }}
+
+      - name: Comment with pull request link
+        if: steps.cpr.outputs.pull-request-url != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ steps.cpr.outputs.pull-request-url }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          printf 'Thanks! A pull request has been opened for this style: %s\n' "$PR_URL" > /tmp/comment.md
+          gh issue comment "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --body-file /tmp/comment.md
+
+      - name: Comment on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          {
+            echo "The automated style submission failed. See the [workflow run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID) for details."
+            if [ -f /tmp/check.log ]; then
+              echo
+              echo '```'
+              tail -n 50 /tmp/check.log
+              echo '```'
+            fi
+          } > /tmp/fail-comment.md
+          gh issue comment "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --body-file /tmp/fail-comment.md
