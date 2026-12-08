@@ -114,7 +114,7 @@ export async function build(root = 'styles', out = 'dist') {
     });
 
     const fonts = info.fonts.filter(f => validFonts.has(f));
-    const page = stylePage(style, { info, fonts, counts, exports: exportsMap });
+    const page = stylePage(style, { info, fonts, counts, exports: exportsMap, profile, category: cat });
     fs.mkdirSync(path.join(outAbs, 'style', style.id), { recursive: true });
     fs.writeFileSync(path.join(outAbs, 'style', style.id, 'index.html'), page);
   });

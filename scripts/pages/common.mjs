@@ -1,5 +1,4 @@
 import { resolveTheme, fonts, resolveToken, contrast, parseColor, formatColor, FONT_FAMILY_RE } from '../lib/theme.mjs';
-import { legacyShowcaseHtml } from '../../site/showcase.js';
 
 export const SITE_NAME = 'Open Design';
 export const REPO_URL = 'https://github.com/MuhammedBesir/open-design';
@@ -287,6 +286,3 @@ ${scripts.map(s => {
 }).join('\n')}
 </body></html>\n`;
 }
-
-// The style detail page still renders the original phone/desktop mockups.
-export { legacyShowcaseHtml as showcaseHtml };
