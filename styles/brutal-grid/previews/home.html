@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BLOCKWORKS — Independent Design Goods &amp; Type Foundry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .ticker {
+      background: var(--bg-ink);
+      color: var(--bg-primary);
+      border-bottom: 3px solid var(--bg-ink);
+      padding: 9px 24px;
+      font-family: var(--bg-font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .hero {
+      padding: 46px 0 40px;
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .hero h1 {
+      font-size: 54px;
+      font-weight: 700;
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      margin: 16px 0 18px;
+    }
+    .hero h1 mark {
+      background: var(--bg-primary);
+      color: var(--bg-ink);
+      padding: 0 8px;
+      border: 2px solid var(--bg-ink);
+      display: inline-block;
+    }
+    .hero p {
+      font-size: 16.5px;
+      color: var(--bg-muted);
+      max-width: 520px;
+      margin-bottom: 24px;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .poster-card {
+      background: var(--bg-card);
+      border: 3px solid var(--bg-ink);
+      box-shadow: var(--bg-shadow-lg);
+    }
+    .poster-top {
+      background: var(--bg-primary);
+      border-bottom: 3px solid var(--bg-ink);
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--bg-font-mono);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .poster-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .poster-specimen {
+      border: 2px solid var(--bg-ink);
+      background: var(--bg-paper);
+      padding: 18px;
+    }
+    .poster-specimen .big {
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 42px;
+    }
+    .feature-box {
+      padding: 20px;
+    }
+    .feature-box .idx {
+      font-family: var(--bg-font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .feature-box h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+    .feature-box p {
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+    .section-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 0;
+      border-top: 3px solid var(--bg-ink);
+      margin-bottom: 18px;
+    }
+    .section-bar h2 {
+      font-size: 24px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+    }
+    .footer-band {
+      margin-top: 40px;
+      border-top: 3px solid var(--bg-ink);
+      padding: 20px 0 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--bg-font-mono);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    @media (max-width: 960px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 40px;
+      }
+      .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 560px) {
+      .grid-4 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="bg-nav">
+    <div class="bg-nav-inner">
+      <a href="home.html" class="bg-brand">
+        <span class="bg-brand-box">BW/04</span>
+        <span>Blockworks</span>
+      </a>
+      <nav class="bg-nav-links">
+        <a href="home.html" class="active">Storefront</a>
+        <a href="dashboard.html">Ops Board</a>
+        <a href="#catalog">Releases</a>
+        <a href="#catalog">Licensing</a>
+      </nav>
+      <div class="bg-nav-actions">
+        <a href="dashboard.html" class="bg-btn bg-btn-ghost bg-btn-sm">Ops Console</a>
+        <a href="#catalog" class="bg-btn bg-btn-primary bg-btn-sm">Shop Drop 04</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="ticker">
+    <span>DROP 04 NOW LIVE: RAW GRID SYSTEMS + DISPLAY TYPE + PRINT ZINES</span>
+    <span>ZERO BLUR // 100% INK CONTRAST // MIT OPEN SOURCE</span>
+  </div>
+
+  <main class="bg-container">
+    <section class="hero">
+      <div>
+        <span class="bg-stamp bg-stamp-yellow">[ISSUE 04] WINTER RELEASE</span>
+        <h1>Raw digital tools built on <mark>hard grids</mark>.</h1>
+        <p>Blockworks ships open-source UI kits, variable display fonts, and risograph print manuals for teams tired of weightless pastel gradients.</p>
+        <div class="hero-cta">
+          <a href="#catalog" class="bg-btn bg-btn-primary">Browse Catalog →</a>
+          <a href="dashboard.html" class="bg-btn bg-btn-cobalt">Open Live Ops Board</a>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <span class="bg-stamp bg-stamp-white">4,280+ TEAMS</span>
+          <span class="bg-stamp bg-stamp-ok">WCAG AA VERIFIED</span>
+          <span class="bg-stamp bg-stamp-white">INSTANT ZIP</span>
+        </div>
+      </div>
+
+      <aside class="poster-card">
+        <div class="poster-top">
+          <span>FIG. 01 — SPECIMEN</span>
+          <span>2PX / HARD OFFSET</span>
+        </div>
+        <div class="poster-body">
+          <div class="poster-specimen">
+            <div class="bg-mono" style="font-size:11px;color:var(--bg-muted);margin-bottom:6px">SPACE GROTESK + SPACE MONO</div>
+            <div class="big">Aa Bb 09</div>
+            <div class="bg-mono" style="font-size:12px;margin-top:8px">SHADOW: 6PX 6PX 0 #0E0E0E</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div class="bg-block-mint" style="padding:12px">
+              <div class="bg-mono" style="font-size:11px;font-weight:700">CONTRAST</div>
+              <div style="font-size:22px;font-weight:700">15.1 : 1</div>
+            </div>
+            <div class="bg-block-coral" style="padding:12px">
+              <div class="bg-mono" style="font-size:11px;font-weight:700">RADIUS</div>
+              <div style="font-size:22px;font-weight:700">0PX–2PX</div>
+            </div>
+          </div>
+          <a href="dashboard.html" class="bg-btn bg-btn-ghost" style="width:100%">Inspect Revenue Ledger →</a>
+        </div>
+      </aside>
+    </section>
+
+    <section class="grid-4">
+      <article class="feature-box bg-block-yellow">
+        <div class="idx">[01]</div>
+        <h3>Thick Rules</h3>
+        <p>Solid 2px and 3px ink frames separate every module without ambiguity.</p>
+      </article>
+      <article class="feature-box bg-card">
+        <div class="idx">[02]</div>
+        <h3>Zero Blur</h3>
+        <p>Offset solid drop shadows give every action button immediate physical snap.</p>
+      </article>
+      <article class="feature-box bg-block-mint">
+        <div class="idx">[03]</div>
+        <h3>Paper Ground</h3>
+        <p>Warm #f6f3ea newsprint canvas keeps pure white cards distinct and readable.</p>
+      </article>
+      <article class="feature-box bg-block-cobalt">
+        <div class="idx">[04]</div>
+        <h3>Bold Ink</h3>
+        <p>Tested contrast ratios across every yellow, coral, mint, and cobalt block.</p>
+      </article>
+    </section>
+
+    <section id="catalog">
+      <div class="section-bar">
+        <h2>Drop 04 Releases</h2>
+        <span class="bg-stamp bg-stamp-yellow">4 ITEMS IN STOCK</span>
+      </div>
+      <div class="bg-table-wrap">
+        <table class="bg-table">
+          <thead>
+            <tr>
+              <th>SKU</th>
+              <th>Release</th>
+              <th>Format</th>
+              <th>Price</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="bg-mono">BW-401</td>
+              <td style="font-weight:700">Brutal Grid UI Kit</td>
+              <td class="bg-mono">HTML / CSS / FIG</td>
+              <td class="bg-mono" style="font-weight:700">$48.00</td>
+              <td><a href="dashboard.html" class="bg-btn bg-btn-primary bg-btn-sm">Get Kit →</a></td>
+            </tr>
+            <tr>
+              <td class="bg-mono">BW-402</td>
+              <td style="font-weight:700">Foundry Specimen Zine (Print)</td>
+              <td class="bg-mono">64PP RISOGRAPH</td>
+              <td class="bg-mono" style="font-weight:700">$24.00</td>
+              <td><a href="dashboard.html" class="bg-btn bg-btn-ghost bg-btn-sm">Order Print</a></td>
+            </tr>
+            <tr>
+              <td class="bg-mono">BW-403</td>
+              <td style="font-weight:700">Poster Mono Icon Set (320x)</td>
+              <td class="bg-mono">SVG / 2PX STROKE</td>
+              <td class="bg-mono" style="font-weight:700">$19.00</td>
+              <td><a href="dashboard.html" class="bg-btn bg-btn-ghost bg-btn-sm">Download</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer-band">
+      <span>BLOCKWORKS STUDIO // BRUTAL GRID SYSTEM</span>
+      <span>BORDER: 2PX SOLID #0E0E0E // MIT</span>
+    </footer>
+  </main>
+</body>
+</html>

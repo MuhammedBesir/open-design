@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BLOCKWORKS OPS — Orders &amp; Fulfillment Board</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .shell {
+      display: grid;
+      grid-template-columns: 236px 1fr;
+      min-height: 100vh;
+    }
+    .rail {
+      background: var(--bg-card);
+      border-right: 3px solid var(--bg-ink);
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .rail-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 24px;
+    }
+    .rail-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      border: 2px solid transparent;
+      text-transform: uppercase;
+    }
+    .rail-link.on {
+      background: var(--bg-primary);
+      border-color: var(--bg-ink);
+      box-shadow: 3px 3px 0 var(--bg-ink);
+    }
+    .rail-link:hover:not(.on) {
+      border-color: var(--bg-ink);
+      background: var(--bg-paper);
+    }
+    .main {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .topbar {
+      background: var(--bg-card);
+      border-bottom: 3px solid var(--bg-ink);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .content {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .kpi {
+      padding: 18px;
+    }
+    .kpi .tag {
+      font-family: var(--bg-font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .kpi .val {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .mid-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 16px;
+    }
+    .bars {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 10px;
+      align-items: end;
+      height: 132px;
+      padding-top: 12px;
+      border-bottom: 2px solid var(--bg-ink);
+    }
+    .bar-fill {
+      width: 100%;
+      border: 2px solid var(--bg-ink);
+      border-bottom: 0;
+      background: var(--bg-primary);
+    }
+    .bar-fill.peak {
+      background: var(--bg-cobalt);
+    }
+    .bar-labels {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 10px;
+      padding-top: 8px;
+      text-align: center;
+    }
+    .queue-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 0;
+      border-bottom: 2px solid var(--bg-ink);
+      gap: 10px;
+    }
+    .queue-item:last-child {
+      border-bottom: 0;
+    }
+    @media (max-width: 980px) {
+      .shell {
+        grid-template-columns: 1fr;
+      }
+      .rail {
+        display: none;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .mid-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail">
+      <div>
+        <a href="home.html" class="bg-brand">
+          <span class="bg-brand-box">BW/04</span>
+          <span>Ops</span>
+        </a>
+        <nav class="rail-nav">
+          <a href="dashboard.html" class="rail-link on"><span>01 Overview</span><span>→</span></a>
+          <a href="#" class="rail-link"><span>02 Orders</span><span class="bg-mono">142</span></a>
+          <a href="#" class="rail-link"><span>03 Print Queue</span></a>
+          <a href="#" class="rail-link"><span>04 Payouts</span></a>
+          <a href="home.html" class="rail-link"><span>← Storefront</span></a>
+        </nav>
+      </div>
+
+      <div class="bg-block-coral" style="padding:14px">
+        <div class="bg-mono" style="font-size:11px;font-weight:700;margin-bottom:4px">DISPATCH CUTOFF</div>
+        <div style="font-weight:700;font-size:15px">16:30 UTC TODAY</div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:12px">
+          <span class="bg-stamp bg-stamp-yellow">LIVE OPS</span>
+          <h1 style="font-size:24px;font-weight:700;text-transform:uppercase;letter-spacing:-0.02em">Fulfillment &amp; Revenue</h1>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <input class="bg-input" type="text" placeholder="Search SKU or #order..." aria-label="Search orders" style="width:220px;padding:8px 12px;font-size:13.5px">
+          <a href="#" class="bg-btn bg-btn-cobalt bg-btn-sm">+ Export CSV</a>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="kpi-grid">
+          <div class="kpi bg-block-yellow">
+            <div class="tag">[01] Gross Revenue</div>
+            <div class="val">$18,420</div>
+            <span class="bg-stamp bg-stamp-white">+24% THIS WEEK</span>
+          </div>
+          <div class="kpi bg-card" style="box-shadow:var(--bg-shadow-sm)">
+            <div class="tag" style="color:var(--bg-muted)">[02] Paid Orders</div>
+            <div class="val">314</div>
+            <span class="bg-stamp bg-stamp-ok">98.7% SETTLED</span>
+          </div>
+          <div class="kpi bg-block-mint">
+            <div class="tag">[03] Avg Basket</div>
+            <div class="val">$58.60</div>
+            <span class="bg-stamp bg-stamp-white">2.1 ITEMS</span>
+          </div>
+          <div class="kpi bg-block-coral">
+            <div class="tag">[04] Flagged</div>
+            <div class="val">2</div>
+            <span class="bg-stamp bg-stamp-red">REVIEW NOW</span>
+          </div>
+        </section>
+
+        <section class="mid-grid">
+          <div class="bg-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <div>
+                <h2 style="font-size:18px;font-weight:700;text-transform:uppercase">7-Day Order Volume</h2>
+                <div class="bg-mono" style="font-size:12px;color:var(--bg-muted)">UNITS SOLD PER DAY</div>
+              </div>
+              <span class="bg-stamp bg-stamp-yellow">PEAK: FRI (78)</span>
+            </div>
+            <div class="bars" aria-label="7-day order volume bar chart">
+              <div class="bar-fill" style="height:48%"></div>
+              <div class="bar-fill" style="height:64%"></div>
+              <div class="bar-fill" style="height:56%"></div>
+              <div class="bar-fill" style="height:78%"></div>
+              <div class="bar-fill peak" style="height:96%"></div>
+              <div class="bar-fill" style="height:70%"></div>
+              <div class="bar-fill" style="height:62%"></div>
+            </div>
+            <div class="bar-labels bg-mono" style="font-size:11px;font-weight:700">
+              <span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span>
+            </div>
+          </div>
+
+          <div class="bg-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+              <h2 style="font-size:18px;font-weight:700;text-transform:uppercase">Print Batches</h2>
+              <span class="bg-mono" style="font-size:11.5px;font-weight:700">RISO-02</span>
+            </div>
+            <div class="queue-item">
+              <div>
+                <div style="font-weight:700">Issue 04 Cover (Yellow)</div>
+                <div class="bg-mono" style="font-size:12px;color:var(--bg-muted)">250 SHEETS · SOY INK</div>
+              </div>
+              <span class="bg-stamp bg-stamp-ok">READY</span>
+            </div>
+            <div class="queue-item">
+              <div>
+                <div style="font-weight:700">Specimen Poster A2</div>
+                <div class="bg-mono" style="font-size:12px;color:var(--bg-muted)">120 SHEETS · 300GSM</div>
+              </div>
+              <span class="bg-stamp bg-stamp-yellow">PRESSING</span>
+            </div>
+            <div class="queue-item">
+              <div>
+                <div style="font-weight:700">Sticker Pack #09</div>
+                <div class="bg-mono" style="font-size:12px;color:var(--bg-muted)">500 SHEETS · VINYL</div>
+              </div>
+              <span class="bg-stamp bg-stamp-white">QUEUED</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-table-wrap">
+          <table class="bg-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Item</th>
+                <th>Amount</th>
+                <th>State</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="bg-mono" style="font-weight:700">#ORD-8841</td>
+                <td style="font-weight:700">Nordic Press Co.</td>
+                <td>Brutal Grid UI Kit + Zine</td>
+                <td class="bg-mono" style="font-weight:700">$72.00</td>
+                <td><span class="bg-stamp bg-stamp-ok">PAID</span></td>
+              </tr>
+              <tr>
+                <td class="bg-mono" style="font-weight:700">#ORD-8840</td>
+                <td style="font-weight:700">K. Takahashi</td>
+                <td>Poster Mono Icon Set</td>
+                <td class="bg-mono" style="font-weight:700">$19.00</td>
+                <td><span class="bg-stamp bg-stamp-yellow">PACKING</span></td>
+              </tr>
+              <tr>
+                <td class="bg-mono" style="font-weight:700">#ORD-8839</td>
+                <td style="font-weight:700">Atelier Vorm</td>
+                <td>Foundry Specimen Zine x3</td>
+                <td class="bg-mono" style="font-weight:700">$72.00</td>
+                <td><span class="bg-stamp bg-stamp-red">FLAGGED</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bloom Studio — Weekly Habits &amp; Mood</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .app {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 22px 24px 40px;
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 22px;
+    }
+    .rail {
+      background: var(--sp-card);
+      border: 1px solid var(--sp-line);
+      border-radius: 28px;
+      padding: 20px 16px;
+      box-shadow: var(--sp-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .rail-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 22px;
+    }
+    .rail-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-radius: 9999px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--sp-muted);
+    }
+    .rail-link.on {
+      background: var(--sp-primary-soft);
+      color: var(--sp-primary-ink);
+    }
+    .rail-link:hover:not(.on) {
+      background: var(--sp-bg);
+      color: var(--sp-ink);
+    }
+    .main {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+    }
+    .top {
+      background: var(--sp-card);
+      border: 1px solid var(--sp-line);
+      border-radius: 24px;
+      padding: 18px 24px;
+      box-shadow: var(--sp-shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .top h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .stat {
+      border-radius: 24px;
+      padding: 20px;
+    }
+    .stat .lbl {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .stat .num {
+      font-family: var(--sp-font-display);
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 8px;
+      color: var(--sp-ink);
+    }
+    .board {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 18px;
+    }
+    .habit-row {
+      display: grid;
+      grid-template-columns: 1.4fr repeat(7, 32px);
+      align-items: center;
+      gap: 8px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--sp-line);
+    }
+    .habit-row:last-child {
+      border-bottom: 0;
+    }
+    .dot-pill {
+      width: 30px;
+      height: 30px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .dot-empty {
+      background: var(--sp-bg);
+      border: 1.5px solid var(--sp-line);
+      color: var(--sp-muted);
+    }
+    .journal-entry {
+      padding: 14px 16px;
+      border-radius: 18px;
+      margin-bottom: 10px;
+    }
+    .journal-entry:last-child {
+      margin-bottom: 0;
+    }
+    @media (max-width: 980px) {
+      .app {
+        grid-template-columns: 1fr;
+      }
+      .rail {
+        display: none;
+      }
+      .stat-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .board {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="rail">
+      <div>
+        <a href="home.html" class="sp-brand">
+          <span class="sp-brand-dot" aria-hidden="true">✿</span>
+          <span>bloom</span>
+        </a>
+        <nav class="rail-nav">
+          <a href="dashboard.html" class="rail-link on"><span>Today's Studio</span><span>✦</span></a>
+          <a href="#" class="rail-link"><span>Habits</span><span class="sp-pill sp-pill-mint" style="padding:2px 9px">6</span></a>
+          <a href="#" class="rail-link"><span>Mood Journal</span></a>
+          <a href="#" class="rail-link"><span>Sleep &amp; Water</span></a>
+          <a href="home.html" class="rail-link"><span>← Public Site</span></a>
+        </nav>
+      </div>
+
+      <div class="sp-wash-butter" style="border-radius:20px;padding:16px">
+        <div style="font-family:var(--sp-font-display);font-weight:800;font-size:15px;margin-bottom:4px">Cozy Reminder</div>
+        <div style="font-size:13px;line-height:1.45">Rest days count too. Keep one small win today.</div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="top">
+        <div>
+          <div style="font-size:13px;color:var(--sp-muted);font-weight:600">Tuesday, Dec 8 · Week 49</div>
+          <h1>Good morning, Maya</h1>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span class="sp-pill sp-pill-lavender">🌤️ Feeling Calm</span>
+          <a href="#" class="sp-btn sp-btn-primary sp-btn-sm">+ Add Ritual</a>
+        </div>
+      </header>
+
+      <section class="stat-row">
+        <div class="stat sp-wash-lavender">
+          <div class="lbl">Gentle Streak</div>
+          <div class="num">14 days</div>
+          <div style="font-size:12.5px;font-weight:600">Personal best: 21</div>
+        </div>
+        <div class="stat sp-wash-mint">
+          <div class="lbl">Habits Done</div>
+          <div class="num">88%</div>
+          <div style="font-size:12.5px;font-weight:600">+6% this week</div>
+        </div>
+        <div class="stat sp-wash-sky">
+          <div class="lbl">Hydration</div>
+          <div class="num">1.8 L</div>
+          <div style="font-size:12.5px;font-weight:600">6 / 8 cups</div>
+        </div>
+        <div class="stat sp-wash-peach">
+          <div class="lbl">Mindful Focus</div>
+          <div class="num">45 min</div>
+          <div style="font-size:12.5px;font-weight:600">2 calm sessions</div>
+        </div>
+      </section>
+
+      <section class="board">
+        <div class="sp-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+            <div>
+              <h2 style="font-size:20px;font-weight:800">Weekly Habit Garden</h2>
+              <div style="font-size:13px;color:var(--sp-muted)">Mon through Sun · tap any tile to log</div>
+            </div>
+            <span class="sp-pill sp-pill-mint">4 active</span>
+          </div>
+
+          <div class="habit-row" style="padding-top:4px;font-size:12px;font-weight:700;color:var(--sp-muted)">
+            <span>Ritual</span>
+            <span style="text-align:center">M</span>
+            <span style="text-align:center">T</span>
+            <span style="text-align:center">W</span>
+            <span style="text-align:center">T</span>
+            <span style="text-align:center">F</span>
+            <span style="text-align:center">S</span>
+            <span style="text-align:center">S</span>
+          </div>
+
+          <div class="habit-row">
+            <div>
+              <div style="font-weight:700;font-size:14.5px">Morning sunlight walk</div>
+              <div style="font-size:12px;color:var(--sp-muted)">10 mins outdoors</div>
+            </div>
+            <span class="dot-pill sp-wash-mint">✓</span>
+            <span class="dot-pill sp-wash-mint">✓</span>
+            <span class="dot-pill sp-wash-mint">✓</span>
+            <span class="dot-pill sp-wash-mint">✓</span>
+            <span class="dot-pill sp-wash-mint">✓</span>
+            <span class="dot-pill dot-empty">·</span>
+            <span class="dot-pill sp-wash-mint">✓</span>
+          </div>
+
+          <div class="habit-row">
+            <div>
+              <div style="font-weight:700;font-size:14.5px">Read 15 pages</div>
+              <div style="font-size:12px;color:var(--sp-muted)">Fiction before sleep</div>
+            </div>
+            <span class="dot-pill sp-wash-lavender">✓</span>
+            <span class="dot-pill sp-wash-lavender">✓</span>
+            <span class="dot-pill dot-empty">·</span>
+            <span class="dot-pill sp-wash-lavender">✓</span>
+            <span class="dot-pill sp-wash-lavender">✓</span>
+            <span class="dot-pill sp-wash-lavender">✓</span>
+            <span class="dot-pill sp-wash-lavender">✓</span>
+          </div>
+
+          <div class="habit-row">
+            <div>
+              <div style="font-weight:700;font-size:14.5px">No phone first 30m</div>
+              <div style="font-size:12px;color:var(--sp-muted)">Morning quiet</div>
+            </div>
+            <span class="dot-pill sp-wash-peach">✓</span>
+            <span class="dot-pill sp-wash-peach">✓</span>
+            <span class="dot-pill sp-wash-peach">✓</span>
+            <span class="dot-pill sp-wash-peach">✓</span>
+            <span class="dot-pill dot-empty">·</span>
+            <span class="dot-pill sp-wash-peach">✓</span>
+            <span class="dot-pill sp-wash-peach">✓</span>
+          </div>
+
+          <div class="habit-row">
+            <div>
+              <div style="font-weight:700;font-size:14.5px">Evening stretch</div>
+              <div style="font-size:12px;color:var(--sp-muted)">Shoulder release</div>
+            </div>
+            <span class="dot-pill sp-wash-sky">✓</span>
+            <span class="dot-pill sp-wash-sky">✓</span>
+            <span class="dot-pill sp-wash-sky">✓</span>
+            <span class="dot-pill dot-empty">·</span>
+            <span class="dot-pill sp-wash-sky">✓</span>
+            <span class="dot-pill sp-wash-sky">✓</span>
+            <span class="dot-pill dot-empty">·</span>
+          </div>
+        </div>
+
+        <div class="sp-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+            <h2 style="font-size:20px;font-weight:800">Mood Notes</h2>
+            <span class="sp-pill sp-pill-butter">Dec</span>
+          </div>
+
+          <div class="journal-entry sp-wash-lavender">
+            <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:4px">
+              <span>Today · 09:10</span>
+              <span>🌤️ Calm</span>
+            </div>
+            <p style="font-size:13.5px;color:var(--sp-ink)">Walked to the bakery before opening my laptop. Felt unhurried all morning.</p>
+          </div>
+
+          <div class="journal-entry sp-wash-peach">
+            <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:4px">
+              <span>Yesterday · 21:40</span>
+              <span>🍵 Cozy</span>
+            </div>
+            <p style="font-size:13.5px;color:var(--sp-ink)">Finished two chapters with chamomile tea while it rained outside.</p>
+          </div>
+
+          <div class="journal-entry sp-wash-mint">
+            <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:4px">
+              <span>Sunday · 17:05</span>
+              <span>🌻 Bright</span>
+            </div>
+            <p style="font-size:13.5px;color:var(--sp-ink)">Cleaned the desk and planned next week in ten peaceful minutes.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</body>
+</html>

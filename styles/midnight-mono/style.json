@@ -1,0 +1,23 @@
+{
+  "name": "Midnight Mono",
+  "type": "original",
+  "owner": "MuhammedBesir",
+  "description": "Minimal dark developer interface with near-black surfaces, crisp 1px borders, monospace accents, and a single electric cyan accent.",
+  "tags": [
+    "web",
+    "dark",
+    "minimal",
+    "developer",
+    "monospace",
+    "cyan"
+  ],
+  "source": {
+    "name": "Open Design"
+  },
+  "attribution": null,
+  "license": "MIT",
+  "manual": true,
+  "preview": {
+    "header": "surface-card"
+  }
+}

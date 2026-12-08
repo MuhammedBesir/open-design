@@ -1,0 +1,317 @@
+/* Brutal Grid — style.css
+   Neo-brutalist design system: 2px-3px ink borders, hard offset shadows,
+   Space Grotesk + Space Mono typography, and acid yellow + cobalt blocks. */
+
+:root {
+  --bg-primary: #ffe500;
+  --bg-primary-hover: #f2d600;
+  --bg-on-primary: #0e0e0e;
+  --bg-cobalt: #2554ff;
+  --bg-on-cobalt: #ffffff;
+  --bg-coral: #ff664c;
+  --bg-mint: #38e59d;
+  --bg-paper: #f6f3ea;
+  --bg-card: #ffffff;
+  --bg-ink: #0e0e0e;
+  --bg-muted: #454545;
+  --bg-ok: #065f46;
+  --bg-ok-soft: #d1fae5;
+  --bg-red: #c91d1d;
+  --bg-on-red: #ffffff;
+  --bg-shadow-sm: 4px 4px 0 #0e0e0e;
+  --bg-shadow-md: 6px 6px 0 #0e0e0e;
+  --bg-shadow-lg: 8px 8px 0 #0e0e0e;
+  --bg-font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --bg-font-mono: 'Space Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--bg-paper);
+  color: var(--bg-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--bg-font-sans);
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  background: var(--bg-paper);
+  color: var(--bg-ink);
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input {
+  font: inherit;
+  color: inherit;
+}
+
+.bg-mono {
+  font-family: var(--bg-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.bg-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Navigation */
+.bg-nav {
+  background: var(--bg-card);
+  border-bottom: 3px solid var(--bg-ink);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.bg-nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.bg-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.bg-brand-box {
+  background: var(--bg-primary);
+  color: var(--bg-ink);
+  border: 2px solid var(--bg-ink);
+  box-shadow: 3px 3px 0 var(--bg-ink);
+  padding: 3px 8px;
+  font-family: var(--bg-font-mono);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.bg-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bg-nav-links a {
+  padding: 7px 12px;
+  font-size: 14px;
+  font-weight: 700;
+  border: 2px solid transparent;
+}
+
+.bg-nav-links a:hover,
+.bg-nav-links a.active {
+  background: var(--bg-primary);
+  border-color: var(--bg-ink);
+}
+
+.bg-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Buttons */
+.bg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  border: 2px solid var(--bg-ink);
+  box-shadow: var(--bg-shadow-sm);
+  cursor: pointer;
+  transition: transform 100ms ease, box-shadow 100ms ease;
+  white-space: nowrap;
+}
+
+.bg-btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--bg-ink);
+}
+
+.bg-btn-primary {
+  background: var(--bg-primary);
+  color: var(--bg-on-primary);
+}
+
+.bg-btn-cobalt {
+  background: var(--bg-cobalt);
+  color: var(--bg-on-cobalt);
+}
+
+.bg-btn-ghost {
+  background: var(--bg-card);
+  color: var(--bg-ink);
+}
+
+.bg-btn-sm {
+  padding: 8px 14px;
+  font-size: 12.5px;
+}
+
+/* Cards & Color Blocks */
+.bg-card {
+  background: var(--bg-card);
+  border: 2px solid var(--bg-ink);
+  border-radius: 2px;
+  padding: 22px;
+  box-shadow: var(--bg-shadow-md);
+}
+
+.bg-block-yellow {
+  background: var(--bg-primary);
+  color: var(--bg-on-primary);
+  border: 2px solid var(--bg-ink);
+  box-shadow: var(--bg-shadow-sm);
+}
+
+.bg-block-cobalt {
+  background: var(--bg-cobalt);
+  color: var(--bg-on-cobalt);
+  border: 2px solid var(--bg-ink);
+  box-shadow: var(--bg-shadow-sm);
+}
+
+.bg-block-coral {
+  background: var(--bg-coral);
+  color: var(--bg-ink);
+  border: 2px solid var(--bg-ink);
+  box-shadow: var(--bg-shadow-sm);
+}
+
+.bg-block-mint {
+  background: var(--bg-mint);
+  color: var(--bg-ink);
+  border: 2px solid var(--bg-ink);
+  box-shadow: var(--bg-shadow-sm);
+}
+
+/* Stamps & Badges */
+.bg-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border: 2px solid var(--bg-ink);
+  font-family: var(--bg-font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.bg-stamp-yellow {
+  background: var(--bg-primary);
+  color: var(--bg-ink);
+}
+
+.bg-stamp-ok {
+  background: var(--bg-ok-soft);
+  color: var(--bg-ok);
+}
+
+.bg-stamp-red {
+  background: var(--bg-red);
+  color: var(--bg-on-red);
+}
+
+.bg-stamp-white {
+  background: var(--bg-card);
+  color: var(--bg-ink);
+}
+
+/* Inputs */
+.bg-input {
+  background: var(--bg-card);
+  border: 2px solid var(--bg-ink);
+  padding: 10px 14px;
+  font-size: 15px;
+  color: var(--bg-ink);
+  outline: none;
+}
+
+.bg-input:focus {
+  box-shadow: 4px 4px 0 var(--bg-cobalt);
+}
+
+/* Tables */
+.bg-table-wrap {
+  background: var(--bg-card);
+  border: 2px solid var(--bg-ink);
+  box-shadow: var(--bg-shadow-md);
+  overflow-x: auto;
+}
+
+.bg-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+
+.bg-table th {
+  font-family: var(--bg-font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: var(--bg-primary);
+  color: var(--bg-ink);
+  padding: 12px 16px;
+  border-bottom: 2px solid var(--bg-ink);
+  border-right: 2px solid var(--bg-ink);
+}
+
+.bg-table th:last-child {
+  border-right: 0;
+}
+
+.bg-table td {
+  padding: 13px 16px;
+  border-bottom: 2px solid var(--bg-ink);
+  border-right: 2px solid var(--bg-ink);
+}
+
+.bg-table td:last-child {
+  border-right: 0;
+}
+
+.bg-table tr:last-child td {
+  border-bottom: 0;
+}
+
+@media (max-width: 760px) {
+  .bg-container {
+    padding: 0 16px;
+  }
+  .bg-nav-links {
+    display: none;
+  }
+}
