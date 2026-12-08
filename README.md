@@ -35,6 +35,25 @@ Then simply tell Claude Code one of the following:
 - *"Extract a style from this project and submit it"*
 - *"Extract a style from stripe.com"*
 
+## Use from any terminal / Use with Cursor and other agents
+
+A small CLI and MCP server live in [`cli/`](cli/) (Node.js 20+):
+
+```bash
+npx open-design list --search stripe   # browse styles
+npx open-design show airbnb            # print a DESIGN.md
+npx open-design add estu-yemekhane     # drop a style into your project
+npx open-design mcp                    # MCP server for agents
+```
+
+For Claude Desktop, Cursor and other MCP clients, add this to your MCP config:
+
+```json
+{ "mcpServers": { "open-design": { "command": "npx", "args": ["-y", "open-design", "mcp"] } } }
+```
+
+See [cli/README.md](cli/README.md) for details.
+
 ## Contributing
 
 Want to add your own style or improve the site? Check out the [Contributing Guide](CONTRIBUTING.md). The easiest way is to tell Claude *"extract a style from this project and submit it"*.
