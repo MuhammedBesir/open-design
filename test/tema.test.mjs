@@ -51,3 +51,15 @@ test('kontrast WCAG oranını hesaplar', () => {
 test('fontlar tipografideki ilk aile adlarını benzersiz döndürür', () => {
   assert.deepEqual(fontlar(oku('minimal').tokens), ['Minimal Font', 'Minimal Display']);
 });
+
+test('zararlı token değerleri CSS çıktısına sızmaz', async () => {
+  const { temaCoz: tc } = await import('../araclar/lib/tema.mjs');
+  const t = tc({
+    colors: { background: '#fff', primary: 'red;background:url(https://x.test/a)', ink: '#111</style><script>' },
+    typography: { body: { fontFamily: 'Inter;}body{display:none' } },
+  });
+  for (const v of Object.values(t)) {
+    if (typeof v !== 'string') continue;
+    assert.ok(!/[;<>{}\\]|url\(/i.test(v), `sızdı: ${v}`);
+  }
+});

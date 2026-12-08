@@ -214,8 +214,9 @@ function adayBul(tokens, adlar) {
     if (ham === undefined || ham === null) continue;
     const cozulen = tokenCoz(tokens, ham).trim();
     if (!cozulen || cozulen.includes('{') || cozulen.includes('}')) continue;
+    // Güvenlik: yalnızca ayrıştırılabilen renkler CSS'e gider (CSS enjeksiyonunu önler).
     const renk = parseColor(cozulen);
-    if (renk && renk.a === 0) continue;
+    if (!renk || renk.a === 0) continue;
     return cozulen;
   }
   return undefined;
@@ -230,7 +231,7 @@ function vitrinRenk(tokens, ad) {
     const ham = yolGetir(tokens, yol);
     if (ham === undefined || ham === null) continue;
     const cozulen = tokenCoz(tokens, ham).trim();
-    if (cozulen && !cozulen.includes('{') && !cozulen.includes('}')) return cozulen;
+    if (cozulen && parseColor(cozulen)) return cozulen;
   }
   return undefined;
 }
@@ -263,7 +264,8 @@ function typoAilesi(tokens, kayit) {
   let aile = typeof kayit === 'string' ? kayit : kayit.fontFamily ?? kayit.font_family ?? kayit.family;
   if (typeof aile !== 'string' || !aile.trim()) return undefined;
   aile = tokenCoz(tokens, aile).trim();
-  if (!aile || aile.includes('{') || aile.includes('}')) return undefined;
+  // Güvenlik: yalnızca harf, rakam, boşluk, tırnak, virgül, tire, nokta ve alt çizgi kabul edilir.
+  if (!aile || !/^[\p{L}\p{N} ,'"._-]+$/u.test(aile)) return undefined;
   return aile;
 }
 
@@ -300,10 +302,10 @@ function baslikFont(tokens) {
 }
 
 function fontWeightCoz(deger) {
-  if (typeof deger === 'number' && Number.isFinite(deger)) return deger;
+  if (typeof deger === 'number' && Number.isFinite(deger)) return Math.min(1000, Math.max(1, deger));
   if (typeof deger === 'string') {
     const sayi = parseFloat(deger);
-    if (Number.isFinite(sayi)) return sayi;
+    if (Number.isFinite(sayi)) return Math.min(1000, Math.max(1, sayi));
     if (deger.toLowerCase() === 'bold') return 700;
   }
   return 700;
