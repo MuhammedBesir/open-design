@@ -1,0 +1,18 @@
+{
+  "ad": "Airbnb",
+  "tur": "esinlenilmis",
+  "sahip": "VoltAgent",
+  "tarif": "A warm, generous consumer marketplace anchored on a clean white canvas and Airbnb Rausch (#ff385c), the single brand voltage that carries every primary CTA,…",
+  "etiketler": [
+    "açık"
+  ],
+  "kaynak": {
+    "ad": "Airbnb"
+  },
+  "alinti": {
+    "ad": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/airbnb",
+    "lisans": "MIT"
+  },
+  "lisans": "MIT"
+}
