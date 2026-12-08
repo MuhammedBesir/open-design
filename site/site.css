@@ -920,6 +920,42 @@ body.view-mobile .preview-phone { display: flex; }
 
 /* Actions and DESIGN.md collapsible text */
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+
+/* Export section */
+.export-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--rd);
+  overflow: hidden;
+}
+.export-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.export-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+}
+.export-code {
+  padding: 16px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  white-space: pre;
+  overflow: auto;
+  font-family: var(--mono);
+  color: #d4d4de;
+  max-height: 440px;
+  background: #0e0e10;
+  margin: 0;
+}
+.export-code[hidden] { display: none; }
 .detail {
   margin-top: 14px;
   background: var(--panel);
